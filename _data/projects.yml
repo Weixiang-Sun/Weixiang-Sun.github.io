@@ -6,6 +6,11 @@
   image: collabtax
   meta: EMNLP 2026 · First author
   description: Collaboration between LLM agents is not free. Working together can cost performance relative to working alone, and the loss comes from how agents communicate rather than how well they reason.
+- title: PreScam
+  url: https://weixiang-sun.github.io/PreScam/
+  image: prescam
+  meta: COLM 2026 · First author
+  description: A benchmark of 11,573 real-world scam conversations for predicting where a scam is heading from its early turns. Current models pick up some cues but miss how manipulation escalates.
 - title: The Average Patient
   url: https://weixiang-sun.github.io/average-patient/
   image: avgpatient
