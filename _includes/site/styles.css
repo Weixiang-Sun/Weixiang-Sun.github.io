@@ -445,6 +445,21 @@ p { text-wrap: pretty; }
 .series-tag { font-family: var(--font-ui); font-size: .72rem; font-weight: 500; color: var(--clay-ink); }
 .series-tag.is-soon { color: var(--ink-3); }
 
+/* View counts (GoatCounter), comments (giscus), meeting booking (Cal.com) */
+.views[hidden] { display: none !important; }
+.article-meta .views { display: contents; }
+.comments { margin-top: 3.5rem; padding-top: 1.4rem; border-top: 1px solid var(--rule); }
+.comments-h { margin: 0; font-family: var(--font-mono); font-size: .72rem; font-weight: 500; letter-spacing: .05em; text-transform: uppercase; color: var(--ink-3); }
+.comments-note { margin: .5rem 0 1.25rem; font-size: var(--t-sm); color: var(--ink-3); }
+.giscus { min-height: 12rem; }
+.chat { display: grid; gap: 1.25rem; min-width: 0; }
+.chat-lede { margin: 0; max-width: 40rem; font-family: var(--font-serif); font-size: 1.07rem; line-height: 1.5; }
+.chat-embed { min-height: 28rem; border: 1px solid var(--rule); border-radius: var(--radius); overflow: hidden; background: var(--paper); }
+.chat-embed.is-ready { min-height: 0; border: 0; border-radius: 0; }
+.chat-fallback { margin: 0; padding: 1.25rem; font-size: var(--t-sm); }
+.chat-seg { justify-self: start; flex-wrap: wrap; border-radius: 1.4rem; }
+.chat-embed[hidden] { display: none; }
+
 /* "The dorm server" posts, parts 2-5: controls, charts, step-throughs, incident list, calculator */
 :root { --viz-a: #D97757; --viz-b: #3D6FA8; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --viz-a: #CF7A5A; --viz-b: #5F8FC9; } }

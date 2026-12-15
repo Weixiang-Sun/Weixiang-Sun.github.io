@@ -14,6 +14,7 @@ nav: blog
           <time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: "%Y-%m-%d" }}</time>
           {%- if series %}<span>·</span>{% if cur.bonus %}<span class="l-en">{{ series.name_en }} · Bonus</span><span class="l-zh" lang="zh-CN">{{ series.name_zh }} · 补更</span>{% else %}<span class="l-en">{{ series.name_en }} · Part {{ page.part }}</span><span class="l-zh" lang="zh-CN">{{ series.name_zh }} · 第 {{ page.part }} 期</span>{% endif %}{% endif %}
           {%- if page.minutes_zh %}<span>·</span><span class="l-en">{{ page.minutes_en }} min read</span><span class="l-zh" lang="zh-CN">约 {{ page.minutes_zh }} 分钟</span>{% endif %}
+          {%- if site.goatcounter %}<span class="views" data-views="{{ page.url }}" hidden><span>·</span><span class="l-en" data-v="en"></span><span class="l-zh" lang="zh-CN" data-v="zh"></span></span>{% endif %}
         </p>
         {% include site/lang-switch.html %}
       </div>
@@ -43,6 +44,7 @@ nav: blog
         </ol>
       </nav>
       {%- endif %}
+      {% include site/comments.html bilingual=true %}
     </div>
   </div>
 </article>
@@ -53,7 +55,7 @@ nav: blog
   <div class="wrap">
     <div class="article">
       <a class="back u" href="{{ '/blog/' | relative_url }}">← Blog</a>
-      <p class="article-meta"><time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: "%B %-d, %Y" }}</time><span>·</span><span>{{ minutes }} min read</span></p>
+      <p class="article-meta"><time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: "%B %-d, %Y" }}</time><span>·</span><span>{{ minutes }} min read</span>{% if site.goatcounter %}<span class="views" data-views="{{ page.url }}" hidden><span>·</span><span data-v="en"></span></span>{% endif %}</p>
       <h1 class="article-title">{{ page.title }}</h1>
       {%- if page.description %}
       <p class="article-dek">{{ page.description }}</p>
@@ -61,6 +63,7 @@ nav: blog
       <div class="prose article-body">
         {{ content }}
       </div>
+      {% include site/comments.html %}
     </div>
   </div>
 </article>

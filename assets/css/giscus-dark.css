@@ -1,0 +1,28 @@
+/* giscus comment theme matching the site's dark palette. Loaded inside the giscus iframe. */
+@import url("https://giscus.app/themes/dark.css");
+@import url("https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..600&display=swap");
+
+main {
+  font-family: "Instrument Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --color-fg-default: #EEECE4;
+  --color-fg-muted: #B8B5AB;
+  --color-canvas-default: #1D1C1A;
+  --color-canvas-overlay: #272623;
+  --color-canvas-inset: #171614;
+  --color-canvas-subtle: #272623;
+  --color-border-default: #34322E;
+  --color-border-muted: #34322E;
+  --color-neutral-muted: rgb(238 236 228 / .08);
+  --color-accent-fg: #EC9E81;
+  --color-accent-emphasis: #E0896A;
+  --color-accent-muted: rgb(224 137 106 / .4);
+  --color-accent-subtle: rgb(224 137 106 / .15);
+  --color-btn-primary-text: #1D1C1A;
+  --color-btn-primary-bg: #EEECE4;
+  --color-btn-primary-border: transparent;
+  --color-btn-primary-hover-bg: #FFFFFF;
+  --color-btn-primary-hover-border: transparent;
+  --color-btn-primary-disabled-text: #1D1C1A;
+  --color-btn-primary-disabled-bg: #6E6B63;
+  --color-btn-primary-disabled-border: transparent;
+}

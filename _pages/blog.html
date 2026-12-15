@@ -26,7 +26,7 @@ description: Notes by Weixiang Sun on research and other things.
           {%- if series %}{% assign idx = post.part | minus: 1 %}{% assign cur = series.parts[idx] %}<p class="post-kicker">{% if cur.bonus %}<span class="l-en">{{ series.name_en }} · Bonus</span><span class="l-zh" lang="zh-CN">{{ series.name_zh }} · 补更</span>{% else %}<span class="l-en">{{ series.name_en }} · Part {{ post.part }}</span><span class="l-zh" lang="zh-CN">{{ series.name_zh }} · 第 {{ post.part }} 期</span>{% endif %}</p>{% endif %}
           <h2 class="post-title"><a href="{{ post.url | relative_url }}"><span class="l-en">{{ post.title }}</span><span class="l-zh" lang="zh-CN">{{ post.title_zh }}</span></a></h2>
           <p class="post-dek"><span class="l-en">{{ post.description }}</span><span class="l-zh" lang="zh-CN">{{ post.description_zh }}</span></p>
-          <p class="post-meta"><span class="l-en">{{ post.minutes_en }} min read · English / 中文</span><span class="l-zh" lang="zh-CN">约 {{ post.minutes_zh }} 分钟 · 中文 / English</span></p>
+          <p class="post-meta"><span class="l-en">{{ post.minutes_en }} min read · English / 中文{% if site.goatcounter %}<span class="views" data-views="{{ post.url }}" hidden> · <span data-v="en"></span></span>{% endif %}</span><span class="l-zh" lang="zh-CN">约 {{ post.minutes_zh }} 分钟 · 中文 / English{% if site.goatcounter %}<span class="views" data-views="{{ post.url }}" hidden> · <span data-v="zh"></span></span>{% endif %}</span></p>
           {%- else %}
           {%- assign words = post.content | number_of_words %}
           {%- assign minutes = words | divided_by: 200 | at_least: 1 %}
@@ -34,7 +34,7 @@ description: Notes by Weixiang Sun on research and other things.
           {%- if post.description %}
           <p class="post-dek">{{ post.description }}</p>
           {%- endif %}
-          <p class="post-meta"><span>{{ minutes }} min read</span></p>
+          <p class="post-meta"><span>{{ minutes }} min read{% if site.goatcounter %}<span class="views" data-views="{{ post.url }}" hidden> · <span data-v="en"></span></span>{% endif %}</span></p>
           {%- endif %}
         </div>
       </li>

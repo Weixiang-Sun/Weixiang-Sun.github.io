@@ -100,21 +100,36 @@ related_blog_posts:
   enabled: true
   max_related: 5
 
-# Giscus comments (RECOMMENDED)
-# Follow instructions on https://giscus.app/ to setup for your repo to fill out the information below.
+# Giscus comments under blog posts (stored as GitHub Discussions in this repo).
+# Comments appear once repo_id and category_id are filled in (see https://giscus.app/).
 giscus:
-  repo: # <your-github-user-name>/<your-github-repo-name>
-  repo_id: # leave empty or specify your repo_id (see https://giscus.app/)
-  category: Comments # name of the category under which discussions will be created
-  category_id: # leave empty or specify your category_id (see https://giscus.app/)
-  mapping: title # identify discussions by post title
-  strict: 1 # use strict identification mode
-  reactions_enabled: 1 # enable (1) or disable (0) emoji reactions
-  input_position: bottom # whether to display input form below (bottom) or above (top) the comments
-  dark_theme: dark # name of the dark color scheme (preferred works well with al-folio dark mode)
-  light_theme: light # name of the light color scheme (preferred works well with al-folio light mode)
+  repo: Weixiang-Sun/Weixiang-Sun.github.io
+  repo_id: R_kgDOPlUGRQ
+  category: Announcements
+  category_id: DIC_kwDOPlUGRc4DNjXd
+  mapping: pathname # one discussion per page path
+  strict: 0
+  reactions_enabled: 1
+  input_position: bottom
+  dark_theme: dark # used by the old al-folio layouts only
+  light_theme: light # used by the old al-folio layouts only
   emit_metadata: 0
   lang: en
+
+# GoatCounter site code for page views (e.g. "weixiang-sun" for weixiang-sun.goatcounter.com).
+# Every page is counted; view counts are shown on blog posts and the blog list.
+goatcounter: gaba
+
+# Meeting booking section at the bottom of the home page (Cal.com inline embeds).
+# Each entry is one meeting type; cal is the booking link without the domain, e.g. "username/coffee-chat".
+# The section is hidden while every cal is empty.
+booking:
+  - name: Coffee chat
+    lengths: 15 or 30 minutes
+    cal: weixiang-sweson-sun/coffee-chat
+  - name: Research collaboration
+    lengths: 30 minutes or 1 hour
+    cal: weixiang-sweson-sun/research-collaboration
 
 # Disqus comments (DEPRECATED)
 disqus_shortname: al-folio # put your disqus shortname

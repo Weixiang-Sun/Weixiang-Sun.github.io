@@ -114,6 +114,28 @@ pubs: true
         </svg>
       </div>
     </section>
+    {%- assign bookable = site.booking | where_exp: "b", "b.cal" %}
+    {%- if bookable.size > 0 %}
+
+    <section class="row" aria-labelledby="book-h">
+      <h2 class="row-label" id="book-h">Book a meeting</h2>
+      <div class="chat" data-booking>
+        <p class="chat-lede">I'm happy to talk about research, possible collaborations, or anything on this site. Choose a meeting type, then pick a time.</p>
+        {%- if bookable.size > 1 %}
+        <div class="seg chat-seg" role="group" aria-label="Meeting type">
+          {%- for b in bookable %}
+          <button type="button" data-book="{{ forloop.index0 }}" aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}">{{ b.name }}<span class="count">{{ b.lengths }}</span></button>
+          {%- endfor %}
+        </div>
+        {%- endif %}
+        {%- for b in bookable %}
+        <div class="chat-embed" id="book-cal-{{ forloop.index0 }}" data-cal-link="{{ b.cal }}"{% unless forloop.first %} hidden{% endunless %}>
+          <p class="chat-fallback"><a class="u" href="https://cal.com/{{ b.cal }}" target="_blank" rel="noopener">Book a {{ b.name | downcase }} on Cal.com<span class="ext">↗</span></a></p>
+        </div>
+        {%- endfor %}
+      </div>
+    </section>
+    {%- endif %}
   </div>
 </div>
 

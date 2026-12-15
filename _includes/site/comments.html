@@ -1,0 +1,25 @@
+{%- comment -%}
+  Comments under a blog post, via giscus (GitHub Discussions in this repo).
+  Shown only once repo_id and category_id are set in _config.yml. site.js loads giscus
+  and keeps its theme and language in step with the page.
+{%- endcomment -%}
+{%- if site.giscus.repo_id and site.giscus.category_id -%}
+{%- assign g = site.giscus -%}
+<section class="comments" aria-labelledby="comments-h">
+  {%- if include.bilingual %}
+  <h2 class="comments-h" id="comments-h"><span class="l-en">Comments</span><span class="l-zh" lang="zh-CN">评论</span></h2>
+  <p class="comments-note"><span class="l-en">Sign in with GitHub to comment or reply. Comments are saved as GitHub Discussions in this site's repository.</span><span class="l-zh" lang="zh-CN">用 GitHub 账号登录就能评论和回复。评论保存在这个网站仓库的 GitHub Discussions 里。</span></p>
+  {%- else %}
+  <h2 class="comments-h" id="comments-h">Comments</h2>
+  <p class="comments-note">Sign in with GitHub to comment or reply. Comments are saved as GitHub Discussions in this site's repository.</p>
+  {%- endif %}
+  <div class="giscus" data-giscus
+    data-repo="{{ g.repo }}" data-repo-id="{{ g.repo_id }}"
+    data-category="{{ g.category }}" data-category-id="{{ g.category_id }}"
+    data-mapping="{{ g.mapping | default: 'pathname' }}" data-strict="{{ g.strict | default: 0 }}"
+    data-reactions-enabled="{{ g.reactions_enabled | default: 1 }}" data-input-position="{{ g.input_position | default: 'bottom' }}"
+    data-theme-light="{{ '/assets/css/giscus-light.css' | absolute_url }}"
+    data-theme-dark="{{ '/assets/css/giscus-dark.css' | absolute_url }}"
+    {%- if include.bilingual %} data-bilingual{% endif %}></div>
+</section>
+{%- endif -%}

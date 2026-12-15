@@ -1,4 +1,4 @@
-/* Site behaviour: theme toggle, header, email copy, WeChat QR, publication lists, BibTeX, figure lightbox. */
+/* Site behaviour: theme toggle, header, email copy, WeChat QR, publication lists, BibTeX, figure lightbox, view counts, comments, meeting booking. */
 (() => {
   "use strict";
   const $ = (s, r = document) => r.querySelector(s);
@@ -239,6 +239,103 @@
       syncLang();
     }));
     syncLang();
+  }
+
+  /* ---------- Page views on blog posts (GoatCounter; counts are cached by GoatCounter for up to 4 hours) ---------- */
+  const gcCode = document.body.dataset.gc;
+  const viewEls = $$("[data-views]");
+  if (gcCode && viewEls.length) {
+    const counts = new Map();
+    const countFor = path => {
+      if (!counts.has(path)) {
+        counts.set(path, fetch(`https://${gcCode}.goatcounter.com/counter/${encodeURIComponent(path)}.json`)
+          .then(r => (r.ok ? r.json() : null)).then(d => (d && d.count) || null).catch(() => null));
+      }
+      return counts.get(path);
+    };
+    viewEls.forEach(el => countFor(el.dataset.views).then(n => {
+      if (!n) return;
+      $$('[data-v="en"]', el).forEach(s => { s.textContent = `${n} ${n === "1" ? "view" : "views"}`; });
+      $$('[data-v="zh"]', el).forEach(s => { s.textContent = `${n} 次浏览`; });
+      el.hidden = false;
+    }));
+  }
+
+  /* Re-run a callback when the page's theme or language changes. */
+  const onThemeOrLang = fn => {
+    new MutationObserver(fn).observe(root, { attributes: true, attributeFilter: ["data-theme", "data-lang"] });
+    if (mqDark.addEventListener) mqDark.addEventListener("change", fn);
+  };
+
+  /* ---------- Comments (giscus), themed and translated with the page ---------- */
+  const gBox = $("[data-giscus]");
+  if (gBox) {
+    const d = gBox.dataset;
+    const gTheme = () => (effectiveTheme() === "dark" ? d.themeDark : d.themeLight);
+    const gLang = () => ("bilingual" in d && root.dataset.lang === "zh" ? "zh-CN" : "en");
+    const s = document.createElement("script");
+    s.src = "https://giscus.app/client.js";
+    Object.entries({
+      repo: d.repo, "repo-id": d.repoId, category: d.category, "category-id": d.categoryId,
+      mapping: d.mapping, strict: d.strict, "reactions-enabled": d.reactionsEnabled, "emit-metadata": "0",
+      "input-position": d.inputPosition, theme: gTheme(), lang: gLang(), loading: "lazy",
+    }).forEach(([k, v]) => s.setAttribute(`data-${k}`, v));
+    s.crossOrigin = "anonymous"; s.async = true;
+    document.body.appendChild(s);
+    onThemeOrLang(() => {
+      const f = $("iframe.giscus-frame");
+      if (f && f.contentWindow) f.contentWindow.postMessage({ giscus: { setConfig: { theme: gTheme(), lang: gLang() } } }, "https://giscus.app");
+    });
+  }
+
+  /* ---------- Meeting booking on the home page (Cal.com inline embeds, loaded when the section comes near) ---------- */
+  const booking = $("[data-booking]");
+  if (booking) {
+    const boxes = $$(".chat-embed", booking);
+    const started = new Set();
+    let seq = 0, shownTheme = effectiveTheme();
+    const loadCal = () => {
+      /* Cal.com's official embed loader; it only fetches embed.js once. */
+      (function (C, A, L) { let p = function (a, ar) { a.q.push(ar); }; let d = C.document; C.Cal = C.Cal || function () { let cal = C.Cal; let ar = arguments; if (!cal.loaded) { cal.ns = {}; cal.q = cal.q || []; d.head.appendChild(d.createElement("script")).src = A; cal.loaded = true; } if (ar[0] === L) { const api = function () { p(api, arguments); }; const namespace = ar[1]; api.q = api.q || []; if (typeof namespace === "string") { cal.ns[namespace] = cal.ns[namespace] || api; p(cal.ns[namespace], ar); p(cal, ["initNamespace", namespace]); } else p(cal, ar); return; } p(cal, ar); }; })(window, "https://app.cal.com/embed/embed.js", "init");
+      return window.Cal;
+    };
+    /* Mount (or re-mount) one embed. Cal.com ignores theme changes after load, so a theme switch re-mounts it. */
+    const mount = box => {
+      const Cal = loadCal();
+      const ns = `${box.id.replace(/-/g, "")}v${++seq}`;
+      const theme = effectiveTheme();
+      [...box.children].forEach(c => { if (!c.classList.contains("chat-fallback")) c.remove(); });
+      box.classList.remove("is-ready");
+      Cal("init", ns, { origin: "https://app.cal.com" });
+      Cal.ns[ns]("inline", { elementOrSelector: `#${box.id}`, calLink: box.dataset.calLink, config: { layout: "month_view", useSlotsViewOnSmallScreen: "true", theme } });
+      Cal.ns[ns]("ui", {
+        theme, layout: "month_view", hideEventTypeDetails: false,
+        cssVarsPerTheme: { light: { "cal-brand": "#B4553A" }, dark: { "cal-brand": "#E0896A" } },
+      });
+      Cal.ns[ns]("on", { action: "linkReady", callback: () => { const fb = $(".chat-fallback", box); if (fb) fb.remove(); box.classList.add("is-ready"); } });
+    };
+    const startBox = box => {
+      if (!box || started.has(box)) return;
+      started.add(box);
+      mount(box);
+    };
+    onThemeOrLang(() => {
+      if (effectiveTheme() === shownTheme) return;
+      shownTheme = effectiveTheme();
+      started.forEach(mount);
+    });
+    const tabs = $$("[data-book]", booking);
+    tabs.forEach(t => t.addEventListener("click", () => {
+      const k = Number(t.dataset.book);
+      tabs.forEach(x => x.setAttribute("aria-pressed", String(x === t)));
+      boxes.forEach((box, i) => { box.hidden = i !== k; });
+      startBox(boxes[k]);
+    }));
+    const firstShown = () => boxes.find(b => !b.hidden);
+    if ("IntersectionObserver" in window) {
+      const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); startBox(firstShown()); } }, { rootMargin: "600px 0px" });
+      io.observe(booking);
+    } else startBox(firstShown());
   }
 
   /* ---------- Header ---------- */
