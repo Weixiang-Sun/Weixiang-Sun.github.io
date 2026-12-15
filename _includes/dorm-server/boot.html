@@ -1,0 +1,46 @@
+<figure class="fig fig--wide">
+  <div class="fig-body">
+    <div class="boot" role="img" aria-label="Boot timeline / 开机时间线">
+      <div class="boot-row">
+        <div class="boot-lane"><span class="l-en">System services</span><span class="l-zh" lang="zh-CN">系统服务</span><small>sshd · Tailscale · Jellyfin</small></div>
+        <div class="boot-track"><div class="boot-bar" style="left:1%;width:99%"><span class="l-en">start at boot, no sign-in needed</span><span class="l-zh" lang="zh-CN">开机自启，不用登录</span></div></div>
+      </div>
+      <div class="boot-row">
+        <div class="boot-lane">eduroam<small><span class="l-en">personal 802.1X account</span><span class="l-zh" lang="zh-CN">802.1X 个人账号</span></small></div>
+        <div class="boot-track">
+          <div class="boot-bar is-wait" style="left:0;width:57.1%"><span class="l-en">offline until someone signs in</span><span class="l-zh" lang="zh-CN">没网，等人登录</span></div>
+          <div class="boot-bar" style="left:57.1%;width:42.9%"><span class="l-en">online</span><span class="l-zh" lang="zh-CN">已连接</span></div>
+        </div>
+      </div>
+      <div class="boot-row">
+        <div class="boot-lane"><span class="l-en">Hotspot</span><span class="l-zh" lang="zh-CN">热点</span><small><span class="l-en">at sign-in</span><span class="l-zh" lang="zh-CN">登录时触发</span></small></div>
+        <div class="boot-track">
+          <div class="boot-bar is-wait" style="left:57.4%;width:6.4%"></div>
+          <div class="boot-bar is-clay" style="left:63.8%;width:36.2%"><span class="l-en">on</span><span class="l-zh" lang="zh-CN">开启</span></div>
+          <div class="boot-mark" style="left:70.5%"><span class="l-en">TV joins</span><span class="l-zh" lang="zh-CN">电视连上</span></div>
+        </div>
+      </div>
+      <div class="boot-row">
+        <div class="boot-lane">Docker<small><span class="l-en">2 min after sign-in</span><span class="l-zh" lang="zh-CN">登录后延迟 2 分钟</span></small></div>
+        <div class="boot-track">
+          <div class="boot-bar is-wait" style="left:57.1%;width:29.3%"><span class="l-en">waits for the hotspot</span><span class="l-zh" lang="zh-CN">故意等热点</span></div>
+          <div class="boot-bar" style="left:86.4%;width:13.6%"><span class="l-en">start</span><span class="l-zh" lang="zh-CN">启动</span></div>
+        </div>
+      </div>
+      <div class="boot-row">
+        <div></div>
+        <div class="boot-axis" aria-hidden="true">
+          <span style="left:0">0</span><span style="left:14.29%">1</span><span style="left:28.57%">2</span><span style="left:42.86%">3</span><span style="left:57.14%">4</span><span style="left:71.43%">5</span><span style="left:85.71%">6</span><span style="left:100%"><span class="l-en">7 min</span><span class="l-zh" lang="zh-CN">7 分钟</span></span>
+        </div>
+      </div>
+    </div>
+    <ol class="boot-notes">
+      <li><time>+0:00</time><span class="l-en">Power on. sshd, Tailscale and Jellyfin are Windows services and start by themselves, but eduroam isn't connected yet, so there's no network.</span><span class="l-zh" lang="zh-CN">开机。sshd、Tailscale、Jellyfin 是 Windows 服务，自己就起来了，可这时候 eduroam 还没连，所以没有网络。</span></li>
+      <li><time>+4:00</time><span class="l-en">I sign in. eduroam connects and the hotspot task fires.</span><span class="l-zh" lang="zh-CN">登录。eduroam 连上，热点任务同时触发。</span></li>
+      <li><time>+4:28</time><span class="l-en">The hotspot is up; the TV rejoins 28 seconds later.</span><span class="l-zh" lang="zh-CN">热点开启，28 秒后电视自动连上。</span></li>
+      <li><time>+6:03</time><span class="l-en">Two minutes after sign-in, Docker Desktop starts.</span><span class="l-zh" lang="zh-CN">登录满 2 分钟，启动 Docker Desktop。</span></li>
+      <li><time>+7:00</time><span class="l-en">Every container is back (<code>restart: unless-stopped</code>).</span><span class="l-zh" lang="zh-CN">所有容器都起来了（<code>restart: unless-stopped</code>）。</span></li>
+    </ol>
+  </div>
+  <figcaption class="fig-cap"><b><span class="l-en">Fig. 2</span><span class="l-zh" lang="zh-CN">图 2</span></b><span class="l-en">One measured boot (November 13). Nothing has a network until someone signs in, and the hotspot has to be up before Docker starts.</span><span class="l-zh" lang="zh-CN">一次实测的开机过程（11 月 13 日）。登录之前没有网络；热点必须赶在 Docker 之前开好。</span></figcaption>
+</figure>

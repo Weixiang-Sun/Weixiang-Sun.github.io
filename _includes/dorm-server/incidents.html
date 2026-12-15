@@ -1,0 +1,85 @@
+<figure class="fig" data-filter-list>
+  <div class="fig-body">
+    <div class="ctl">
+      <div class="ctl-item">
+        <span class="ctl-label"><span class="l-en">Show</span><span class="l-zh" lang="zh-CN">显示</span></span>
+        <div class="ctl-group">
+          <button type="button" data-filter="all" aria-pressed="true"><span class="l-en">All</span><span class="l-zh" lang="zh-CN">全部</span></button>
+          <button type="button" data-filter="wifi" aria-pressed="false"><span class="l-en">Wi‑Fi &amp; hotspot</span><span class="l-zh" lang="zh-CN">网卡和热点</span></button>
+          <button type="button" data-filter="disk" aria-pressed="false"><span class="l-en">Storage</span><span class="l-zh" lang="zh-CN">存储</span></button>
+          <button type="button" data-filter="boot" aria-pressed="false"><span class="l-en">Startup</span><span class="l-zh" lang="zh-CN">开机</span></button>
+        </div>
+      </div>
+    </div>
+    <div class="inc-list">
+      <details class="inc" data-cat="boot">
+        <summary><time>11-11</time><span class="inc-title"><span class="l-en">Docker didn't come back after a reboot</span><span class="l-zh" lang="zh-CN">重启以后 Docker 没起来</span></span><span class="inc-cat"><span class="l-en">startup</span><span class="l-zh" lang="zh-CN">开机</span></span></summary>
+        <div class="inc-body">
+          <p class="l-en"><b>Cause:</b> the scheduled task that starts Docker Desktop had no trigger, and it had Windows' default 72-hour run limit, which would have killed Docker after three days anyway.</p>
+          <p class="l-zh" lang="zh-CN"><b>原因：</b>启动 Docker Desktop 的计划任务没设触发器，而且带着 Windows 默认的 72 小时运行时限，就算启动了，三天后也会被关掉。</p>
+          <p class="l-en"><b>Fix:</b> trigger at sign-in with a delay (later 2 minutes, see Part 1), no time limit.</p>
+          <p class="l-zh" lang="zh-CN"><b>修复：</b>改成登录时触发并延迟（后来定为 2 分钟，见第 1 期），去掉时限。</p>
+        </div>
+      </details>
+      <details class="inc" data-cat="wifi boot">
+        <summary><time>11-11</time><span class="inc-title"><span class="l-en">The hotspot crashed every time it was turned on</span><span class="l-zh" lang="zh-CN">热点每次一开就崩</span></span><span class="inc-cat"><span class="l-en">hotspot</span><span class="l-zh" lang="zh-CN">热点</span></span></summary>
+        <div class="inc-body">
+          <p class="l-en"><b>What happened:</b> after Docker was restarted, every attempt to turn on the hotspot crashed the ICS service (<code>ipnathlp.dll</code>, the same offset each time) within a second, and the hotspot went back to off.</p>
+          <p class="l-zh" lang="zh-CN"><b>现象：</b>重启 Docker 之后，每次打开热点，ICS 服务都会在一秒内崩溃（<code>ipnathlp.dll</code>，每次崩在同一个位置），热点又变回关闭。</p>
+          <p class="l-en"><b>Fix at the time:</b> start the hotspot first and Docker after it, and don't touch the hotspot while Docker is starting. The real cause was found on 12-01 (see below).</p>
+          <p class="l-zh" lang="zh-CN"><b>当时的办法：</b>先开热点，再启动 Docker；Docker 启动期间不要动热点。真正的原因到 12 月 1 日才找到（见下文）。</p>
+        </div>
+      </details>
+      <details class="inc" data-cat="disk">
+        <summary><time>11-13</time><span class="inc-title"><span class="l-en">Containers got "Invalid argument" reading the T9</span><span class="l-zh" lang="zh-CN">容器读 T9 报 "Invalid argument"</span></span><span class="inc-cat"><span class="l-en">storage</span><span class="l-zh" lang="zh-CN">存储</span></span></summary>
+        <div class="inc-body">
+          <p class="l-en"><b>Cause:</b> the drive had briefly disconnected, and Docker Desktop's mount of D: went stale. <b>Fix:</b> remount D: inside Docker's VM and recreate the containers, without restarting Docker. Details in Part 2.</p>
+          <p class="l-zh" lang="zh-CN"><b>原因：</b>硬盘短暂断开过，Docker Desktop 对 D 盘的挂载失效了。<b>修复：</b>在 Docker 的虚拟机里重新挂载 D 盘，再重建容器，不重启 Docker。细节见第 2 期。</p>
+        </div>
+      </details>
+      <details class="inc" data-cat="disk">
+        <summary><time>11-14</time><span class="inc-title"><span class="l-en">The T9 dropped off USB about once an hour</span><span class="l-zh" lang="zh-CN">T9 大约每小时从 USB 上掉一次</span></span><span class="inc-cat"><span class="l-en">storage</span><span class="l-zh" lang="zh-CN">存储</span></span></summary>
+        <div class="inc-body">
+          <p class="l-en"><b>Cause:</b> Windows put the drive to sleep after 30 seconds idle, and it reset when woken. <b>Fix:</b> disk sleep, USB selective suspend and PCIe power saving off when plugged in. 24 drops in the day before, none after. Details in Part 2.</p>
+          <p class="l-zh" lang="zh-CN"><b>原因：</b>Windows 在硬盘空闲 30 秒后让它休眠，唤醒时硬盘会复位。<b>修复：</b>插电时关掉硬盘休眠、USB 选择性暂停和 PCIe 节能。之前一天掉了 24 次，之后一次没掉。细节见第 2 期。</p>
+        </div>
+      </details>
+      <details class="inc" data-cat="wifi">
+        <summary><time>11-15</time><span class="inc-title"><span class="l-en">The HomePod kept leaving the hotspot</span><span class="l-zh" lang="zh-CN">HomePod 老是从热点上掉线</span></span><span class="inc-cat"><span class="l-en">hotspot</span><span class="l-zh" lang="zh-CN">热点</span></span></summary>
+        <div class="inc-body">
+          <p class="l-en"><b>What happened:</b> it joined, left within 5–17 minutes, and sometimes stopped trying to rejoin until I unplugged it. <b>Change:</b> a keepalive task that pings every hotspot client every 20 seconds. Sessions grew to several hours. Below in the main text.</p>
+          <p class="l-zh" lang="zh-CN"><b>现象：</b>连上以后 5 到 17 分钟就掉，有时干脆不再重连，直到拔电重启。<b>改动：</b>加了一个保活任务，每 20 秒 ping 一遍热点上的设备，连接能保持好几个小时。正文细讲。</p>
+        </div>
+      </details>
+      <details class="inc" data-cat="wifi">
+        <summary><time>11-16</time><span class="inc-title"><span class="l-en">Older Wi‑Fi driver: fewer drops, daily blue screens</span><span class="l-zh" lang="zh-CN">换旧版网卡驱动：掉线少了，每天蓝屏</span></span><span class="inc-cat"><span class="l-en">hotspot</span><span class="l-zh" lang="zh-CN">热点</span></span></summary>
+        <div class="inc-body">
+          <p class="l-en"><b>What happened:</b> four blue screens in four days, all bug check 0xD1 in the Intel Wi‑Fi driver, all at the same instruction. <b>Fix:</b> went back to the newer driver on 11-19. Below in the main text.</p>
+          <p class="l-zh" lang="zh-CN"><b>现象：</b>四天蓝屏四次，都是 0xD1，都在 Intel 网卡驱动里，而且是同一条指令。<b>修复：</b>11 月 19 日换回新版驱动。正文细讲。</p>
+        </div>
+      </details>
+      <details class="inc" data-cat="wifi">
+        <summary><time>11-27</time><span class="inc-title"><span class="l-en">The Wi‑Fi card hung and the hotspot wouldn't come back</span><span class="l-zh" lang="zh-CN">网卡卡死，热点再也开不起来</span></span><span class="inc-cat"><span class="l-en">hotspot</span><span class="l-zh" lang="zh-CN">热点</span></span></summary>
+        <div class="inc-body">
+          <p class="l-en"><b>What happened:</b> the driver logged a firmware timeout and reset the card. eduroam came back by itself, but every attempt to restart the hotspot crashed ICS. Only a reboot helped, and a reboot needs someone at the laptop to sign in.</p>
+          <p class="l-zh" lang="zh-CN"><b>现象：</b>驱动报了固件超时，把网卡复位了。eduroam 自己恢复了，可每次重开热点 ICS 都会崩。只有重启能解决，而重启需要有人在电脑跟前登录。</p>
+        </div>
+      </details>
+      <details class="inc" data-cat="wifi">
+        <summary><time>12-01</time><span class="inc-title"><span class="l-en">Same card hang; the cause found, and an automatic fix</span><span class="l-zh" lang="zh-CN">同样的网卡卡死；找到原因，做成自动修复</span></span><span class="inc-cat"><span class="l-en">hotspot</span><span class="l-zh" lang="zh-CN">热点</span></span></summary>
+        <div class="inc-body">
+          <p class="l-en"><b>Cause:</b> WSL's network is an ICS network too, run by the same service as the hotspot. <b>Fix:</b> a recovery script that takes WSL's network down before restarting the hotspot. 121 seconds, no reboot. Below in the main text.</p>
+          <p class="l-zh" lang="zh-CN"><b>原因：</b>WSL 的网络也是一个 ICS 网络，和热点归同一个服务管。<b>修复：</b>写了一个恢复脚本，先把 WSL 的网络拆掉，再重开热点。121 秒，不用重启。正文细讲。</p>
+        </div>
+      </details>
+      <details class="inc" data-cat="boot">
+        <summary><time><span class="l-en">open</span><span class="l-zh" lang="zh-CN">未解决</span></time><span class="inc-title"><span class="l-en">Every reboot needs someone to sign in</span><span class="l-zh" lang="zh-CN">每次重启都要有人登录</span></span><span class="inc-cat"><span class="l-en">startup</span><span class="l-zh" lang="zh-CN">开机</span></span></summary>
+        <div class="inc-body">
+          <p class="l-en">eduroam uses my personal account and only connects after I sign in to Windows. Until then the laptop has no network, so I can't sign in remotely either.</p>
+          <p class="l-zh" lang="zh-CN">eduroam 用的是我的个人账号，要等我登录 Windows 以后才会连上。在那之前笔记本没有网络，所以也没法远程登录。</p>
+        </div>
+      </details>
+    </div>
+  </div>
+  <figcaption class="fig-cap"><b><span class="l-en">Fig. 1</span><span class="l-zh" lang="zh-CN">图 1</span></b><span class="l-en">Everything that went wrong in the first three weeks. Click an item for the cause and the fix.</span><span class="l-zh" lang="zh-CN">头三个星期出过的所有问题。点开每一条看原因和修法。</span></figcaption>
+</figure>

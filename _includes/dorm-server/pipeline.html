@@ -1,0 +1,158 @@
+<figure class="fig fig--wide" data-arch>
+  <div class="fig-body">
+    <p class="fig-hint"><span class="l-en">Click any box to see what it does.</span><span class="l-zh" lang="zh-CN">点任意一个方框，看它做什么。</span></p>
+    <div class="arch">
+      <div class="arch-scroll">
+        <svg viewBox="0 0 760 286" role="group" aria-label="How films get into the library / 片子怎么进影视库">
+          <text class="grp-label" x="8" y="14"><tspan class="l-en">ASK</tspan><tspan class="l-zh">提需求</tspan></text>
+          <text class="grp-label" x="164" y="14"><tspan class="l-en">MANAGE</tspan><tspan class="l-zh">管理</tspan></text>
+          <text class="grp-label" x="320" y="14"><tspan class="l-en">SEARCH · DOWNLOAD</tspan><tspan class="l-zh">搜索 · 下载</tspan></text>
+          <text class="grp-label" x="484" y="14"><tspan class="l-en">LIBRARY</tspan><tspan class="l-zh">影视库</tspan></text>
+          <text class="grp-label" x="640" y="14"><tspan class="l-en">WATCH</tspan><tspan class="l-zh">观看</tspan></text>
+
+          <path class="wire" data-n="seerr radarr" d="M132 62 C148 62 148 50 164 50"/>
+          <path class="wire" data-n="seerr sonarr" d="M132 62 C148 62 148 100 164 100"/>
+          <path class="wire" data-n="radarr prowlarr" d="M288 50 L320 50"/>
+          <path class="wire" data-n="sonarr prowlarr" d="M288 100 C304 100 304 50 320 50"/>
+          <path class="wire" data-n="radarr qbittorrent" d="M288 50 C306 50 302 140 320 140"/>
+          <path class="wire" data-n="sonarr qbittorrent" d="M288 100 C306 100 302 140 320 140"/>
+          <path class="wire" data-n="qbittorrent dl" d="M385 160 L385 220"/>
+          <path class="wire" data-n="quark dl" d="M132 242 L320 242"/>
+          <path class="wire" data-n="dl library radarr sonarr quark" d="M450 242 C470 242 466 160 484 160"/>
+          <path class="wire" data-n="bazarr library" d="M549 70 L549 110"/>
+          <path class="wire" data-n="library jellyfin" d="M614 130 C628 130 626 115 640 115"/>
+          <path class="wire" data-n="jellyfin tv" d="M696 135 L696 160"/>
+          <text class="sub" x="456" y="214"><tspan class="l-en">import</tspan><tspan class="l-zh">导入</tspan></text>
+
+          <g class="nd" data-id="seerr" role="button" tabindex="0" aria-pressed="false">
+            <rect x="8" y="40" width="124" height="44" rx="8"/>
+            <text x="18" y="58">Seerr</text>
+            <text class="sub" x="18" y="73"><tspan class="l-en">requests</tspan><tspan class="l-zh">点播</tspan></text>
+          </g>
+          <g class="nd is-remote" data-id="quark" role="button" tabindex="0" aria-pressed="false">
+            <rect x="8" y="220" width="124" height="44" rx="8"/>
+            <text x="18" y="238"><tspan class="l-en">Quark</tspan><tspan class="l-zh">夸克网盘</tspan></text>
+            <text class="sub" x="18" y="253"><tspan class="l-en">cloud drive</tspan><tspan class="l-zh">手动下载</tspan></text>
+          </g>
+          <g class="nd" data-id="radarr" role="button" tabindex="0" aria-pressed="false">
+            <rect x="164" y="30" width="124" height="40" rx="8"/>
+            <text x="174" y="47">Radarr</text>
+            <text class="sub" x="174" y="61"><tspan class="l-en">films</tspan><tspan class="l-zh">电影</tspan></text>
+          </g>
+          <g class="nd" data-id="sonarr" role="button" tabindex="0" aria-pressed="false">
+            <rect x="164" y="80" width="124" height="40" rx="8"/>
+            <text x="174" y="97">Sonarr</text>
+            <text class="sub" x="174" y="111"><tspan class="l-en">shows</tspan><tspan class="l-zh">剧集</tspan></text>
+          </g>
+          <g class="nd" data-id="prowlarr" role="button" tabindex="0" aria-pressed="false">
+            <rect x="320" y="30" width="130" height="40" rx="8"/>
+            <text x="330" y="47">Prowlarr</text>
+            <text class="sub" x="330" y="61"><tspan class="l-en">indexers</tspan><tspan class="l-zh">索引站</tspan></text>
+          </g>
+          <g class="nd" data-id="qbittorrent" role="button" tabindex="0" aria-pressed="false">
+            <rect x="320" y="120" width="130" height="40" rx="8"/>
+            <text x="330" y="137">qBittorrent</text>
+            <text class="sub" x="330" y="151">BitTorrent</text>
+          </g>
+          <g class="nd is-net" data-id="dl" role="button" tabindex="0" aria-pressed="false">
+            <rect x="320" y="220" width="130" height="44" rx="8"/>
+            <text x="330" y="238"><tspan class="l-en">Downloads</tspan><tspan class="l-zh">下载文件夹</tspan></text>
+            <text class="sub" x="330" y="253">D:\Media\Downloads</text>
+          </g>
+          <g class="nd" data-id="bazarr" role="button" tabindex="0" aria-pressed="false">
+            <rect x="484" y="30" width="130" height="40" rx="8"/>
+            <text x="494" y="47">Bazarr</text>
+            <text class="sub" x="494" y="61"><tspan class="l-en">subtitles</tspan><tspan class="l-zh">字幕</tspan></text>
+          </g>
+          <g class="nd is-net" data-id="library" role="button" tabindex="0" aria-pressed="false">
+            <rect x="484" y="110" width="130" height="64" rx="8"/>
+            <text x="494" y="130"><tspan class="l-en">Library folders</tspan><tspan class="l-zh">影视库文件夹</tspan></text>
+            <text class="sub" x="494" y="146">E:\Media\…</text>
+            <text class="sub" x="494" y="160">D:\Media\…</text>
+          </g>
+          <g class="nd" data-id="jellyfin" role="button" tabindex="0" aria-pressed="false">
+            <rect x="640" y="95" width="112" height="40" rx="8"/>
+            <text x="650" y="112">Jellyfin</text>
+            <text class="sub" x="650" y="126"><tspan class="l-en">media server</tspan><tspan class="l-zh">影视库服务器</tspan></text>
+          </g>
+          <g class="nd" data-id="tv" role="button" tabindex="0" aria-pressed="false">
+            <rect x="640" y="160" width="112" height="40" rx="8"/>
+            <text x="650" y="177"><tspan class="l-en">TV</tspan><tspan class="l-zh">电视</tspan></text>
+            <text class="sub" x="650" y="191">Wholphin · MPV</text>
+          </g>
+        </svg>
+      </div>
+
+      <div class="arch-panel" aria-live="polite">
+        <div class="arch-detail" data-for="intro">
+          <h4><span class="l-en">Two ways in</span><span class="l-zh" lang="zh-CN">两条路</span></h4>
+          <p class="l-en">The top row is automatic: a request goes from Seerr to Radarr or Sonarr, which search, download with qBittorrent and import the result. The bottom row is manual: I download with the Quark cloud drive and file it myself. Both end up in the same library folders, where Bazarr adds subtitles and Jellyfin picks everything up.</p>
+          <p class="l-zh" lang="zh-CN">上面一排是自动的：在 Seerr 里提请求，交给 Radarr 或 Sonarr，它们去搜索、用 qBittorrent 下载、下完自动导入。下面一排是手动的：我用夸克网盘下载，再自己整理。两条路最后都进同一批影视库文件夹，Bazarr 在这里补字幕，Jellyfin 从这里读片子。</p>
+        </div>
+        <div class="arch-detail" data-for="seerr" hidden>
+          <h4>Seerr</h4>
+          <p class="arch-meta">:5055</p>
+          <p class="l-en">A request page that shows posters and descriptions from TMDB. Family and friends can use it too. Requests wait for my approval, and approving one only adds the title to Radarr or Sonarr. Seerr doesn't start a search, because I want to choose the release myself.</p>
+          <p class="l-zh" lang="zh-CN">点播页面，海报和简介来自 TMDB，家人/朋友也能用。每个请求要我批准；批准以后只是把片子加进 Radarr 或 Sonarr，Seerr 不会自动开始搜索，因为我想自己挑版本。</p>
+        </div>
+        <div class="arch-detail" data-for="radarr" hidden>
+          <h4>Radarr</h4>
+          <p class="arch-meta">:7878</p>
+          <p class="l-en">Manages films. It searches the indexers through Prowlarr, sends the release I pick to qBittorrent, and when the download finishes it renames the film to <code>Title (Year)/Title (Year).mkv</code> and copies it into the library, together with subtitle files that came with it (srt, ass, ssa, sup, idx, sub).</p>
+          <p class="l-zh" lang="zh-CN">管电影。通过 Prowlarr 搜索索引站，把我挑的版本交给 qBittorrent；下载完以后改名成 <code>片名 (年份)/片名 (年份).mkv</code>，连同自带的字幕文件（srt、ass、ssa、sup、idx、sub）一起复制进影视库。</p>
+        </div>
+        <div class="arch-detail" data-for="sonarr" hidden>
+          <h4>Sonarr</h4>
+          <p class="arch-meta">:8989</p>
+          <p class="l-en">The same as Radarr, for shows. Files are named <code>Series S01E01.mkv</code> inside <code>Season 01</code> folders. Each show has its own quality profile, so check it when you add a show.</p>
+          <p class="l-zh" lang="zh-CN">和 Radarr 一样，管剧集。文件命名成 <code>剧名 S01E01.mkv</code>，放在 <code>Season 01</code> 这样的文件夹里。每部剧有自己的画质档位，添加的时候要看一眼。</p>
+        </div>
+        <div class="arch-detail" data-for="prowlarr" hidden>
+          <h4>Prowlarr</h4>
+          <p class="arch-meta">:9696</p>
+          <p class="l-en">Holds the list of indexers and syncs it to Radarr and Sonarr, so I set each indexer up once.</p>
+          <p class="l-zh" lang="zh-CN">统一管理索引站，同步给 Radarr 和 Sonarr，每个索引站只需要配一次。</p>
+        </div>
+        <div class="arch-detail" data-for="qbittorrent" hidden>
+          <h4>qBittorrent</h4>
+          <p class="arch-meta">:9443</p>
+          <p class="l-en">Runs in Docker on a private network shared with Radarr and Sonarr, which can call its API without a password. Upload is capped at 1 MiB/s, and seeding stops at a ratio of 1 or after 24 hours.</p>
+          <p class="l-zh" lang="zh-CN">跑在 Docker 里，和 Radarr、Sonarr 在同一个内部网络上，它们调接口不用密码。上传限速 1 MiB/s，分享率到 1 或者做种满 24 小时就停。</p>
+        </div>
+        <div class="arch-detail" data-for="dl" hidden>
+          <h4><span class="l-en">Downloads folder</span><span class="l-zh" lang="zh-CN">下载文件夹</span></h4>
+          <p class="l-en">qBittorrent and Quark each have their own subfolder. Nothing here is in the library yet; Jellyfin doesn't scan it.</p>
+          <p class="l-zh" lang="zh-CN">qBittorrent 和夸克各用一个子文件夹。这里的东西还不算进影视库，Jellyfin 不扫这里。</p>
+        </div>
+        <div class="arch-detail" data-for="quark" hidden>
+          <h4><span class="l-en">Quark cloud drive</span><span class="l-zh" lang="zh-CN">夸克网盘</span></h4>
+          <p class="l-en">Some things are easier to find as cloud-drive shares. I save them to my Quark drive, download them with the Quark Windows client on the laptop, and file them by hand into the library with the same naming as Radarr and Sonarr.</p>
+          <p class="l-zh" lang="zh-CN">有些片子在网盘分享里更好找。我先转存到自己的夸克网盘，再用笔记本上的夸克客户端下载，然后按 Radarr、Sonarr 的命名规则手动放进影视库。</p>
+        </div>
+        <div class="arch-detail" data-for="bazarr" hidden>
+          <h4>Bazarr</h4>
+          <p class="arch-meta">:6767</p>
+          <p class="l-en">Looks for Chinese subtitles for every film and episode that doesn't have them, saves them next to the video as <code>.zh.srt</code>, and tells Jellyfin to refresh. More on it below.</p>
+          <p class="l-zh" lang="zh-CN">给每部还没有中文字幕的电影和每一集找字幕，存成视频旁边的 <code>.zh.srt</code>，再通知 Jellyfin 刷新。下文细讲。</p>
+        </div>
+        <div class="arch-detail" data-for="library" hidden>
+          <h4><span class="l-en">Library folders</span><span class="l-zh" lang="zh-CN">影视库文件夹</span></h4>
+          <p class="l-en">Jellyfin has two libraries, Movies and Shows, and each one reads two folders: one on the internal E: drive and one on the external T9. Most new things go to the T9 now.</p>
+          <p class="l-zh" lang="zh-CN">Jellyfin 有电影和剧集两个库，每个库读两个文件夹：一个在内置的 E 盘，一个在外接的 T9 上。现在新东西大多放 T9。</p>
+        </div>
+        <div class="arch-detail" data-for="jellyfin" hidden>
+          <h4>Jellyfin</h4>
+          <p class="arch-meta">:8096 · :8920</p>
+          <p class="l-en">Watches the library folders, fetches artwork and metadata, and streams to the apps. Hardware transcoding is off, so whenever it has to transcode, the CPU does all the work.</p>
+          <p class="l-zh" lang="zh-CN">监视影视库文件夹，拉海报和简介，把片子传给各个客户端。硬件转码没开，所以一旦要转码，全靠 CPU。</p>
+        </div>
+        <div class="arch-detail" data-for="tv" hidden>
+          <h4><span class="l-en">TV</span><span class="l-zh" lang="zh-CN">电视</span></h4>
+          <p class="l-en">A Hisense 55U65QF with Fire TV built in. It has the official Jellyfin app and Wholphin, a third-party Jellyfin app that can play through MPV. Which one to use depends on the subtitle format; see Fig. 3.</p>
+          <p class="l-zh" lang="zh-CN">海信 55U65QF，内置 Fire TV。装了官方 Jellyfin 客户端和 Wholphin（第三方客户端，可以用 MPV 播放）。用哪个取决于字幕格式，见图 3。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <figcaption class="fig-cap"><b><span class="l-en">Fig. 1</span><span class="l-zh" lang="zh-CN">图 1</span></b><span class="l-en">How films and shows get into the library. The dashed box is the manual route.</span><span class="l-zh" lang="zh-CN">片子怎么进影视库。虚线框是手动的那条路。</span></figcaption>
+</figure>

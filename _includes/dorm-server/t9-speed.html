@@ -1,0 +1,37 @@
+<figure class="fig">
+  <div class="fig-body">
+    <div class="bars" role="img" aria-label="T9 write and read speed, MB/s / T9 读写速度（MB/s）">
+      <div class="bar-row">
+        <div class="bar-label"><span class="l-en">T9, before TRIM</span><span class="l-zh" lang="zh-CN">T9，TRIM 之前</span><small><span class="l-en">writing to never-used space</span><span class="l-zh" lang="zh-CN">写入从没用过的空间</span></small></div>
+        <div class="bar-track"><div class="bar is-a" style="width:.8%"></div></div>
+        <div class="bar-val">2–10 MB/s</div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-label"><span class="l-en">T9, before TRIM</span><span class="l-zh" lang="zh-CN">T9，TRIM 之前</span><small><span class="l-en">rewriting space just freed</span><span class="l-zh" lang="zh-CN">重写刚释放的空间</span></small></div>
+        <div class="bar-track"><div class="bar" style="width:64%"></div></div>
+        <div class="bar-val">~800 MB/s</div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-label"><span class="l-en">T9, after TRIM</span><span class="l-zh" lang="zh-CN">T9，TRIM 之后</span><small><span class="l-en">writing, once it gets going</span><span class="l-zh" lang="zh-CN">写入（起步之后）</span></small></div>
+        <div class="bar-track"><div class="bar" style="width:48%"></div></div>
+        <div class="bar-val">600+ MB/s</div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-label"><span class="l-en">T9 reads</span><span class="l-zh" lang="zh-CN">T9 读取</span></div>
+        <div class="bar-track"><div class="bar" style="width:61.6%"></div></div>
+        <div class="bar-val">770 MB/s</div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-label"><span class="l-en">Internal NVMe (E:)</span><span class="l-zh" lang="zh-CN">内置 NVMe（E 盘）</span><small><span class="l-en">writing, for comparison</span><span class="l-zh" lang="zh-CN">写入，作对比</span></small></div>
+        <div class="bar-track"><div class="bar" style="width:100%"></div></div>
+        <div class="bar-val">1,250 MB/s</div>
+      </div>
+      <div class="bar-axis" aria-hidden="true">
+        <div></div>
+        <div><span style="left:0">0</span><span style="left:20%">250</span><span style="left:40%">500</span><span style="left:60%">750</span><span style="left:80%">1000</span><span style="left:100%">1250</span></div>
+        <div></div>
+      </div>
+    </div>
+  </div>
+  <figcaption class="fig-cap"><b><span class="l-en">Fig. 2</span><span class="l-zh" lang="zh-CN">图 2</span></b><span class="l-en">Write and read speeds in MB/s. The first two rows were measured on a Mac before the fix. Fresh space was slow and freed space was fast, which pointed to TRIM.</span><span class="l-zh" lang="zh-CN">读写速度，单位 MB/s。前两行是修之前在 Mac 上测的：写新空间很慢，写刚释放的空间很快，说明问题出在 TRIM 上。</span></figcaption>
+</figure>

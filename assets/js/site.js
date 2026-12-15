@@ -223,6 +223,24 @@
   if (mqDark.addEventListener) mqDark.addEventListener("change", syncThemeLabel);
   syncThemeLabel();
 
+  /* ---------- Language for bilingual posts (remembered per browser) ---------- */
+  const langBtns = $$("[data-set-lang]");
+  if (langBtns.length) {
+    const art = $("[data-title-zh]");
+    const syncLang = () => {
+      const l = root.dataset.lang;
+      langBtns.forEach(b => b.setAttribute("aria-pressed", String(b.dataset.setLang === l)));
+      if (art) document.title = l === "zh" ? art.dataset.titleZh : art.dataset.titleEn;
+      document.dispatchEvent(new CustomEvent("langchange", { detail: l }));
+    };
+    langBtns.forEach(b => b.addEventListener("click", () => {
+      root.dataset.lang = b.dataset.setLang;
+      try { localStorage.setItem("lang", b.dataset.setLang); } catch (e) {}
+      syncLang();
+    }));
+    syncLang();
+  }
+
   /* ---------- Header ---------- */
   const header = $(".site-header");
   const onScroll = () => header.classList.toggle("is-scrolled", window.scrollY > 4);

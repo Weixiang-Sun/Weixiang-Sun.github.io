@@ -1,0 +1,18 @@
+# Blog series. A post joins one with `series: <key>` and `part: <n>` in its front matter.
+# Parts without a published post are listed as "coming soon". `bonus: true` labels a later extra post.
+
+dorm-server:
+  name_zh: 宿舍服务器
+  name_en: The dorm server
+  parts:
+    - zh: 起点：把闲置游戏本变成服务器
+      en: Turning an idle gaming laptop into a server
+    - zh: 家庭影院
+      en: A home theater
+    - zh: 游戏串流和宠物监控
+      en: Game streaming and a pet cam
+    - zh: 让它一直稳定地跑
+      en: Keeping it running
+    - zh: 异地看片为什么卡
+      en: Why remote playback stuttered
+      bonus: true

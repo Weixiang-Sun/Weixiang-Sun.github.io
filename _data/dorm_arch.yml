@@ -1,0 +1,140 @@
+# Text for the clickable architecture figure in "The dorm server", part 1.
+# id must match data-id in _includes/dorm-server/arch.html.
+
+- id: mac
+  zh_name: 我的 Mac
+  en_name: My Mac
+  zh: 日常管理都在这里：SSH（只认密钥）和浏览器，都走 Tailscale。笔记本合上盖放在角落，我基本不再直接用它。
+  en: I manage the server from here, with SSH (key-only) and a browser, both over Tailscale. The laptop sits closed in a corner and I almost never use it directly.
+- id: iphone
+  zh_name: iPhone
+  en_name: iPhone
+  zh: 装了 Tailscale，在实验室或者外面也能打开导航页、看宠物监控、在 Seerr 上点片。
+  en: With Tailscale on, I can open the dashboard, check the pet cam and request a film in Seerr from the lab or anywhere else.
+- id: family
+  zh_name: 家人/朋友的手机
+  en_name: A family member's or friend's phone
+  zh: 不在我的私有网络里。我把服务器“分享”给对方的 Tailscale 账号，再用访问策略只放行点播、影视库、宠物监控这几个端口。
+  en: Not part of my private network. I share the server with their Tailscale account and let the access policy open only a few ports, for requests, the media library and the pet cam.
+- id: tv
+  zh_name: 电视
+  en_name: TV
+  zh: 海信 55U65QF，内置 Fire TV。平时连笔记本的热点，在局域网里直接访问 Jellyfin 的 8096 端口；后来也装上了 Tailscale，换到别的网络也能看。
+  en: A Hisense 55U65QF with Fire TV built in. It usually sits on the laptop's hotspot and talks to Jellyfin on port 8096 over the LAN. It later got Tailscale too, so it also works from other networks.
+- id: homepod
+  zh_name: HomePod
+  en_name: HomePod
+  zh: 最早开热点就是为了它。它登不上需要个人账号的 eduroam，在学校设备网络上注册 MAC 地址后又不稳定，所以一直连笔记本的热点。
+  en: The hotspot was set up for it in the first place. It can't sign in to eduroam, which needs a personal account, and registering its MAC address on the campus device network was unreliable, so it lives on the laptop's hotspot.
+- id: tailnet
+  zh_name: Tailscale 私有网络
+  en_name: Tailscale tailnet
+  zh: 校园网没有公网 IP，也做不了端口映射。Tailscale 用 WireGuard 把我的设备连成一个私有网络，能直连就直连，连不上就走中继。代价是：要访问服务器的设备都得装 Tailscale 并保持开着。
+  en: Campus Wi‑Fi gives no public IP and no port forwarding. Tailscale joins my devices into a private WireGuard network, connecting directly when it can and through a relay when it can't. The cost is that every device that wants the server has to run Tailscale.
+- id: hotspot
+  zh_name: 笔记本热点
+  en_name: Laptop hotspot
+  zh: Windows 自带的“移动热点”，底层是 ICS（Internet 连接共享），网段 192.168.137.0/24，给登不上 eduroam 的设备用。它也是整套系统里最不稳定的一环，第 4 期专门讲。
+  en: Windows' built-in Mobile Hotspot, which runs on Internet Connection Sharing (ICS), on 192.168.137.0/24. It's for devices that can't join eduroam, and it's the least stable piece of the whole setup; Part 4 is about it.
+- id: eduroam
+  zh_name: eduroam 校园网
+  en_name: eduroam (campus Wi‑Fi)
+  zh: 笔记本唯一的上网通道。它用 802.1X 个人账号认证，只有 Windows 用户登录以后才会连上。所以每次重启之后，都得有人登录一次。
+  en: The laptop's only way to the internet. It authenticates with a personal 802.1X account and only connects after a Windows user signs in, so every reboot needs someone to sign in once.
+- id: serve
+  zh_name: tailscale serve
+  en_name: tailscale serve
+  zh: 从外面访问服务都经过它。每个服务只监听 127.0.0.1，由 tailscale serve 发布成 https://homeserver.‹tailnet›.ts.net:‹端口›，证书自动签发。Windows 防火墙不用为这些服务开任何端口。
+  en: All access from outside goes through it. Each service listens on 127.0.0.1 only, and tailscale serve publishes it as https://homeserver.‹tailnet›.ts.net:‹port› with a certificate it gets automatically. No Windows firewall ports are opened for any of them.
+- id: jellyfin
+  zh_name: Jellyfin
+  en_name: Jellyfin
+  meta: ":8920 (Tailscale) · :8096 (LAN)"
+  zh: 影视库服务器，直接装成 Windows 服务，开机自启，不用登录。读本地硬盘也不用经过 Docker 的文件共享层。第 2 期细讲。
+  en: The media server, installed as a native Windows service, so it starts at boot without a sign-in and reads the disks without going through Docker's file-sharing layer. More in Part 2.
+- id: apollo
+  zh_name: Apollo
+  en_name: Apollo
+  zh: Sunshine 的一个分支，自带虚拟显示器。把笔记本上的游戏串流到电视和 Mac 上的 Moonlight。第 3 期细讲。
+  en: A fork of Sunshine with a built-in virtual display. It streams games from the laptop to Moonlight on the TV and the Mac. More in Part 3.
+- id: sshd
+  zh_name: OpenSSH
+  en_name: OpenSSH
+  zh: Windows 自带的 OpenSSH 服务器，只允许密钥登录，只在 Tailscale 上用。所有维护都是从 Mac 上 SSH 过来做的。
+  en: Windows' built-in OpenSSH server, key-only and used only over Tailscale. All maintenance happens over SSH from the Mac.
+- id: tasks
+  zh_name: 计划任务
+  en_name: Scheduled tasks
+  zh: 开机顺序和自愈都靠它：登录后开热点，之后每 5 分钟检查一次；登录 2 分钟后再启动 Docker；给热点上的设备保活；每周给外接硬盘做一次 TRIM。
+  en: Boot order and self-healing live here. Start the hotspot at sign-in and check it every 5 minutes, start Docker 2 minutes after sign-in, keep hotspot devices awake, and TRIM the external drive once a week.
+- id: homepage
+  zh_name: Homepage
+  en_name: Homepage
+  meta: ":443"
+  zh: 导航页。所有服务放在一个页面上，不用再记端口；还能直接显示 Jellyfin 是否正常、宠物监控是否在线。
+  en: The dashboard. It lists every service on one page, so I don't have to remember ports, and shows whether Jellyfin and the pet cam are running.
+- id: seerr
+  zh_name: Seerr
+  en_name: Seerr
+  meta: ":5055"
+  zh: 点播。搜到想看的片子点“请求”，我批准以后交给 Radarr 或 Sonarr。家人/朋友也能用。
+  en: Requests. Find a film or show and press request. Once I approve it, it goes to Radarr or Sonarr. Family and friends can use it too.
+- id: qbittorrent
+  zh_name: qBittorrent
+  en_name: qBittorrent
+  meta: ":9443"
+  zh: BT 下载。只有我自己能访问。
+  en: The BitTorrent client. Only I can reach it.
+- id: prowlarr
+  zh_name: Prowlarr
+  en_name: Prowlarr
+  meta: ":9696"
+  zh: 统一管理索引站，同步给 Radarr 和 Sonarr，不用在两边各配一遍。
+  en: Keeps the indexers in one place and syncs them to Radarr and Sonarr, so they aren't set up twice.
+- id: radarr
+  zh_name: Radarr
+  en_name: Radarr
+  meta: ":7878"
+  zh: 管电影：搜索、挑版本，下载完自动改名、归档到影视库。
+  en: Films. It searches, lets me pick a release, and renames and files the film into the library when the download finishes.
+- id: sonarr
+  zh_name: Sonarr
+  en_name: Sonarr
+  meta: ":8989"
+  zh: 管剧集，和 Radarr 一样，只是按季、按集来。
+  en: The same as Radarr, but for shows, by season and episode.
+- id: bazarr
+  zh_name: Bazarr
+  en_name: Bazarr
+  meta: ":6767"
+  zh: 自动找字幕。字幕格式为什么会影响播放，第 2 期讲。
+  en: Finds subtitles automatically. Why the subtitle format affects playback is in Part 2.
+- id: petcam
+  zh_name: 宠物监控
+  en_name: Pet cam
+  meta: ":8790"
+  zh: 自己写的小服务，配一台旧安卓手机：能看、能听、能喊话，狗狗叫了会推送。第 3 期。
+  en: A small service I wrote, used with an old Android phone. I can watch, listen and talk back, and I get a push alert when the puppy cries. See Part 3. Part 3.
+- id: changedetection
+  zh_name: changedetection
+  en_name: changedetection
+  meta: ":8443"
+  zh: 盯着网页的变化，比如价格或者页面更新，有变化就提醒。
+  en: Watches web pages, such as a price or an update, and alerts me when they change.
+- id: wifi
+  zh_name: Intel AX201 无线网卡
+  en_name: Intel AX201 Wi‑Fi card
+  zh: 同一张网卡，既连 eduroam，又开热点。热点隔三差五自己关掉、HomePod 掉线，最后都追到了这张卡和它的驱动上，第 4 期讲。
+  en: The same card joins eduroam and runs the hotspot. The hotspot turning itself off and the HomePod dropping off were both traced to this card and its driver; see Part 4.
+- id: edrive
+  zh_name: E 盘（内置 NVMe）
+  en_name: "E: (internal NVMe)"
+  meta: WD SN570 · 1 TB
+  zh: 程序、配置、Docker 的数据都放在 E:\homeserver 下面，C 盘只留给系统。
+  en: Programs, configs and Docker's data all live under E:\homeserver. C is left to Windows.
+- id: t9
+  zh_name: D 盘（Samsung T9）
+  en_name: "D: (Samsung T9)"
+  meta: 4 TB · exFAT
+  zh: 4 TB 移动固态硬盘，放影视。exFAT 带来了两个问题：删文件时不做 TRIM，也不支持硬链接。第 2 期讲。
+  en: "A 4 TB portable SSD that holds the media. exFAT caused two problems: it never TRIMs when files are deleted, and it has no hard links. See Part 2."

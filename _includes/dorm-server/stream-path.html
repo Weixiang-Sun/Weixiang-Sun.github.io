@@ -1,0 +1,66 @@
+<figure class="fig fig--wide" data-toggle>
+  <div class="fig-body">
+    <div class="ctl">
+      <div class="ctl-item">
+        <span class="ctl-label"><span class="l-en">TV connected to</span><span class="l-zh" lang="zh-CN">电视连的是</span></span>
+        <div class="ctl-group">
+          <button type="button" data-state-btn="hotspot"><span class="l-en">Laptop hotspot</span><span class="l-zh" lang="zh-CN">笔记本热点</span></button>
+          <button type="button" data-state-btn="campus"><span class="l-en">Campus Wi‑Fi</span><span class="l-zh" lang="zh-CN">校园网 Wi‑Fi</span></button>
+        </div>
+      </div>
+    </div>
+    <div class="dia dia-scroll">
+      <svg viewBox="0 0 760 236" role="img" aria-label="Game streaming path / 串流路径">
+        <defs>
+          <marker id="sp-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z"/></marker>
+          <marker id="sp-ah-hot" class="is-hot" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z"/></marker>
+        </defs>
+        <rect class="box is-soft" x="8" y="60" width="250" height="168" rx="12"/>
+        <text x="20" y="82" font-weight="600"><tspan class="l-en">Laptop</tspan><tspan class="l-zh">笔记本</tspan></text>
+        <rect class="box" x="20" y="94" width="226" height="50" rx="8"/>
+        <text x="32" y="114">Apollo</text>
+        <text class="sub" x="32" y="130"><tspan class="l-en">captures the game, encodes with NVENC</tspan><tspan class="l-zh">抓游戏画面，NVENC 编码</tspan></text>
+        <rect class="box" x="20" y="160" width="226" height="54" rx="8"/>
+        <text x="32" y="181"><tspan class="l-en">Intel AX201 (one radio)</tspan><tspan class="l-zh">Intel AX201（只有一个射频）</tspan></text>
+        <text class="sub" x="32" y="198" data-when="hotspot"><tspan class="l-en">eduroam client + hotspot</tspan><tspan class="l-zh">连 eduroam，同时当热点</tspan></text>
+        <text class="sub" x="32" y="198" data-when="campus"><tspan class="l-en">eduroam client only</tspan><tspan class="l-zh">这路串流只用 eduroam</tspan></text>
+        <path class="ln" d="M133 144 L133 160"/>
+
+        <rect class="box is-soft" x="322" y="10" width="180" height="50" rx="25"/>
+        <text x="342" y="32"><tspan class="l-en">Campus access point</tspan><tspan class="l-zh">校园网无线 AP</tspan></text>
+        <text class="sub" x="342" y="48">eduroam · 5 GHz · DFS</text>
+
+        <rect class="box" x="590" y="150" width="162" height="64" rx="8"/>
+        <text x="602" y="172"><tspan class="l-en">TV · Moonlight</tspan><tspan class="l-zh">电视 · Moonlight</tspan></text>
+        <text class="sub" x="602" y="190"><tspan class="l-en">wired controller on USB</tspan><tspan class="l-zh">有线手柄插在 USB 上</tspan></text>
+        <text class="sub" x="602" y="204">1080p60 · 20 Mbps</text>
+
+        <g data-when="hotspot">
+          <path class="ln is-dash" d="M246 172 C290 140 300 60 322 40" marker-end="url(#sp-ah)"/>
+          <text class="lbl" x="268" y="104"><tspan class="l-en">internet</tspan><tspan class="l-zh">上网</tspan></text>
+          <path class="ln is-hot" d="M246 190 L590 190" marker-end="url(#sp-ah-hot)"/>
+          <text class="lbl is-hot" x="300" y="182"><tspan class="l-en">stream over the hotspot, on another channel</tspan><tspan class="l-zh">串流走热点，在另一个信道上</tspan></text>
+          <text class="lbl" x="300" y="214"><tspan class="l-en">the radio switches between the two channels</tspan><tspan class="l-zh">射频在两个信道之间来回切换</tspan></text>
+        </g>
+        <g data-when="campus">
+          <path class="ln is-hot" d="M246 172 C290 140 300 60 322 40" marker-end="url(#sp-ah-hot)"/>
+          <path class="ln is-hot" d="M502 40 C560 50 640 90 660 150" marker-end="url(#sp-ah-hot)"/>
+          <text class="lbl is-hot" x="530" y="82"><tspan class="l-en">Tailscale, direct</tspan><tspan class="l-zh">Tailscale 直连</tspan></text>
+          <text class="lbl" x="300" y="190"><tspan class="l-en">both on the same channel, no switching</tspan><tspan class="l-zh">两端在同一个信道上，不用来回切换</tspan></text>
+        </g>
+      </svg>
+    </div>
+    <div class="dia-stats ftable-scroll">
+      <table class="ftable">
+        <thead><tr><th><span class="l-en">Ping to the TV during a game, 45 s</span><span class="l-zh" lang="zh-CN">玩游戏时 ping 电视，45 秒</span></th><th class="num"><span class="l-en">Median</span><span class="l-zh" lang="zh-CN">中位数</span></th><th class="num">p90</th><th class="num"><span class="l-en">Max</span><span class="l-zh" lang="zh-CN">最大</span></th><th class="num"><span class="l-en">Lost</span><span class="l-zh" lang="zh-CN">丢包</span></th></tr></thead>
+        <tbody>
+          <tr data-when="hotspot" class="hl"><td><span class="l-en">Laptop hotspot</span><span class="l-zh" lang="zh-CN">笔记本热点</span></td><td class="num">9 ms</td><td class="num">47 ms</td><td class="num">61 ms</td><td class="num">0</td></tr>
+          <tr data-when="campus"><td><span class="l-en">Laptop hotspot</span><span class="l-zh" lang="zh-CN">笔记本热点</span></td><td class="num">9 ms</td><td class="num">47 ms</td><td class="num">61 ms</td><td class="num">0</td></tr>
+          <tr data-when="hotspot"><td><span class="l-en">Campus Wi‑Fi</span><span class="l-zh" lang="zh-CN">校园网 Wi‑Fi</span></td><td class="num">4 ms</td><td class="num">31 ms</td><td class="num">55 ms</td><td class="num">0</td></tr>
+          <tr data-when="campus" class="hl"><td><span class="l-en">Campus Wi‑Fi</span><span class="l-zh" lang="zh-CN">校园网 Wi‑Fi</span></td><td class="num">4 ms</td><td class="num">31 ms</td><td class="num">55 ms</td><td class="num">0</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <figcaption class="fig-cap"><b><span class="l-en">Fig. 1</span><span class="l-zh" lang="zh-CN">图 1</span></b><span class="l-en">Two ways the stream reaches the TV. Each row is a single 45-second measurement, so the difference is suggestive rather than proven.</span><span class="l-zh" lang="zh-CN">串流到电视的两条路。每一行只测了一次，每次 45 秒，所以差别只能算参考。</span></figcaption>
+</figure>

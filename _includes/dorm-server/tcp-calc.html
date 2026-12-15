@@ -1,0 +1,27 @@
+<figure class="fig" data-tcp data-need="14.6">
+  <div class="fig-body calc">
+    <div class="ctl">
+      <div class="ctl-item">
+        <span class="ctl-label"><span class="l-en">Presets</span><span class="l-zh" lang="zh-CN">预设</span></span>
+        <div class="ctl-group">
+          <button type="button" data-preset data-rtt="56" data-loss="1.2" data-conns="1"><span class="l-en">Seattle</span><span class="l-zh" lang="zh-CN">西雅图</span></button>
+          <button type="button" data-preset data-rtt="56" data-loss="1.2" data-conns="3"><span class="l-en">Seattle, 3 connections</span><span class="l-zh" lang="zh-CN">西雅图，3 个连接</span></button>
+          <button type="button" data-preset data-rtt="72" data-loss="1.2" data-conns="1"><span class="l-en">Los Angeles</span><span class="l-zh" lang="zh-CN">洛杉矶</span></button>
+          <button type="button" data-preset data-rtt="253" data-loss="1.2" data-conns="1"><span class="l-en">Singapore</span><span class="l-zh" lang="zh-CN">新加坡</span></button>
+        </div>
+      </div>
+    </div>
+    <div class="calc-in">
+      <label><span><span class="l-en">Round-trip time</span><span class="l-zh" lang="zh-CN">往返时间</span> · <output data-o="rtt"></output></span><input type="range" name="rtt" min="5" max="300" step="1" value="56"></label>
+      <label><span><span class="l-en">Packet loss</span><span class="l-zh" lang="zh-CN">丢包率</span> · <output data-o="loss"></output></span><input type="range" name="loss" min="0.1" max="5" step="0.1" value="1.2"></label>
+      <label><span><span class="l-en">Connections</span><span class="l-zh" lang="zh-CN">连接数</span> · <output data-o="conns"></output></span><input type="range" name="conns" min="1" max="6" step="1" value="1"></label>
+    </div>
+    <div class="calc-out">
+      <div class="calc-num"><b data-o="one"></b><span><span class="l-en">Mbps per connection</span><span class="l-zh" lang="zh-CN">Mbps，每个连接</span></span></div>
+      <div class="calc-num"><b data-o="all"></b><span><span class="l-en">Mbps in total</span><span class="l-zh" lang="zh-CN">Mbps，合计</span></span></div>
+    </div>
+    <p data-o="ok" class="verdict"></p>
+    <p class="calc-note"><span class="l-en">Estimate for loss-based TCP such as CUBIC: rate ≈ (MSS ÷ RTT) × 1.22 ÷ √loss, with an MSS of 1,240 bytes inside Tailscale. It ignores everything else that limits a connection, so treat it as a rough guide. BBR doesn't follow this formula.</span><span class="l-zh" lang="zh-CN">这是对 CUBIC 这类基于丢包的 TCP 的估算：速率 ≈（MSS ÷ RTT）× 1.22 ÷ √丢包率，Tailscale 隧道里的 MSS 按 1240 字节算。它忽略了其他限制连接速度的因素，只能当个大概。BBR 不遵循这个公式。</span></p>
+  </div>
+  <figcaption class="fig-cap"><b><span class="l-en">Fig. 2</span><span class="l-zh" lang="zh-CN">图 2</span></b><span class="l-en">Why one connection to Seattle was so slow. The verdict compares the total with the 14.6 Mbps episode that wouldn't play.</span><span class="l-zh" lang="zh-CN">为什么到西雅图的单个连接这么慢。下面的结论拿合计速度和那集放不动的 14.6 Mbps 的剧比较。</span></figcaption>
+</figure>

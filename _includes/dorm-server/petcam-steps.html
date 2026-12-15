@@ -1,0 +1,76 @@
+<figure class="fig fig--wide steps-fig" data-steps>
+  <div class="fig-body">
+    <div class="dia dia-scroll">
+      <svg viewBox="0 0 760 372" role="img" aria-label="How the pet cam connects / 宠物监控怎么连起来">
+        <defs>
+          <marker id="pc-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z"/></marker>
+          <marker id="pc-ah-hot" class="is-hot" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z"/></marker>
+        </defs>
+        <rect class="box" x="30" y="8" width="160" height="42" rx="8"/>
+        <text x="110" y="26" text-anchor="middle"><tspan class="l-en">Old Android phone</tspan><tspan class="l-zh">旧安卓手机</tspan></text>
+        <text class="sub" x="110" y="41" text-anchor="middle"><tspan class="l-en">camera page in Chrome</tspan><tspan class="l-zh">Chrome 里的摄像头页面</tspan></text>
+        <rect class="box is-soft" x="300" y="8" width="160" height="42" rx="8"/>
+        <text x="380" y="26" text-anchor="middle"><tspan class="l-en">Server (Docker)</tspan><tspan class="l-zh">服务器（Docker）</tspan></text>
+        <text class="sub" x="380" y="41" text-anchor="middle"><tspan class="l-en">pages + signaling</tspan><tspan class="l-zh">网页 + 信令</tspan></text>
+        <rect class="box" x="570" y="8" width="160" height="42" rx="8"/>
+        <text x="650" y="26" text-anchor="middle"><tspan class="l-en">Viewer</tspan><tspan class="l-zh">看的人</tspan></text>
+        <text class="sub" x="650" y="41" text-anchor="middle"><tspan class="l-en">iPhone or Mac browser</tspan><tspan class="l-zh">iPhone 或 Mac 浏览器</tspan></text>
+        <path class="ln is-dash" d="M110 50 L110 364"/>
+        <path class="ln is-dash" d="M380 50 L380 364"/>
+        <path class="ln is-dash" d="M650 50 L650 364"/>
+
+        <g class="st" data-on="1">
+          <path class="ln" d="M112 78 L376 78" marker-end="url(#pc-ah)"/>
+          <text class="lbl" x="122" y="72"><tspan class="l-en">connected, waiting (camera off)</tspan><tspan class="l-zh">保持连接，等着（摄像头关着）</tspan></text>
+        </g>
+        <g class="st" data-on="2">
+          <path class="ln" d="M648 106 L384 106" marker-end="url(#pc-ah)"/>
+          <text class="lbl" x="400" y="100"><tspan class="l-en">opens the page</tspan><tspan class="l-zh">打开页面</tspan></text>
+          <path class="ln" d="M378 126 L114 126" marker-end="url(#pc-ah)"/>
+          <text class="lbl" x="130" y="120"><tspan class="l-en">"someone is watching"</tspan><tspan class="l-zh">“有人在看”</tspan></text>
+        </g>
+        <g class="st" data-on="3">
+          <path class="ln" d="M112 158 L376 158" marker-end="url(#pc-ah)"/>
+          <text class="lbl" x="122" y="152"><tspan class="l-en">offer (all addresses included)</tspan><tspan class="l-zh">offer（附上所有地址）</tspan></text>
+          <path class="ln" d="M382 174 L646 174" marker-end="url(#pc-ah)"/>
+        </g>
+        <g class="st" data-on="4">
+          <path class="ln" d="M648 204 L384 204" marker-end="url(#pc-ah)"/>
+          <text class="lbl" x="400" y="198"><tspan class="l-en">answer (+ microphone for talk-back)</tspan><tspan class="l-zh">answer（带上喊话用的麦克风）</tspan></text>
+          <path class="ln" d="M378 220 L114 220" marker-end="url(#pc-ah)"/>
+        </g>
+        <g class="st" data-on="5">
+          <path class="ln is-hot" d="M114 256 L646 256" marker-start="url(#pc-ah-hot)" marker-end="url(#pc-ah-hot)"/>
+          <text class="lbl is-hot" x="196" y="249"><tspan class="l-en">video + audio, directly between the two, over Tailscale</tspan><tspan class="l-zh">视频和声音在两端之间直接传，走 Tailscale</tspan></text>
+        </g>
+        <g class="st" data-on="6">
+          <path class="ln" d="M648 288 L384 288" marker-end="url(#pc-ah)"/>
+          <text class="lbl" x="400" y="282"><tspan class="l-en">closes the page</tspan><tspan class="l-zh">关掉页面</tspan></text>
+          <path class="ln" d="M378 304 L114 304" marker-end="url(#pc-ah)"/>
+          <text class="lbl" x="130" y="298"><tspan class="l-en">nobody left → camera off after 30 s</tspan><tspan class="l-zh">没人看了 → 30 秒后关摄像头</tspan></text>
+        </g>
+        <g class="st" data-on="7">
+          <path class="ln" d="M112 334 L376 334" marker-end="url(#pc-ah)"/>
+          <text class="lbl" x="122" y="328"><tspan class="l-en">whining detected + 6 s clip</tspan><tspan class="l-zh">检测到哼唧 + 6 秒录音</tspan></text>
+          <path class="ln is-hot" d="M382 352 L646 352" marker-end="url(#pc-ah-hot)"/>
+          <text class="lbl is-hot" x="398" y="346"><tspan class="l-en">Web Push (via Apple/Google)</tspan><tspan class="l-zh">Web Push（经苹果/谷歌转发）</tspan></text>
+        </g>
+      </svg>
+    </div>
+    <div class="steps-nav">
+      <button type="button" data-prev><span class="l-en">← Back</span><span class="l-zh" lang="zh-CN">← 上一步</span></button>
+      <span data-count>1 / 7</span>
+      <button type="button" data-next><span class="l-en">Next →</span><span class="l-zh" lang="zh-CN">下一步 →</span></button>
+    </div>
+    <div aria-live="polite">
+      <p class="step-text" data-step><span class="l-en"><b>Waiting.</b> The phone keeps the camera page open, with the screen black so the OLED panel doesn't burn in. The page holds one connection to the server (Server-Sent Events) and does nothing else. The camera and microphone are off.</span><span class="l-zh" lang="zh-CN"><b>等待。</b>手机一直开着摄像头页面，屏幕保持全黑，免得 OLED 屏烧屏。页面和服务器之间保持一条连接（Server-Sent Events），别的什么都不做，摄像头和麦克风都是关的。</span></p>
+      <p class="step-text" data-step hidden><span class="l-en"><b>Someone opens the viewer page.</b> The server tells the phone that someone is watching.</span><span class="l-zh" lang="zh-CN"><b>有人打开了观看页面。</b>服务器通知手机：有人在看。</span></p>
+      <p class="step-text" data-step hidden><span class="l-en"><b>The phone starts the call.</b> It turns on the camera and microphone and sends a WebRTC offer through the server. The offer already contains every address the phone can be reached at, including its Tailscale address, so there is no extra exchange of candidates afterwards.</span><span class="l-zh" lang="zh-CN"><b>手机发起连接。</b>它打开摄像头和麦克风，通过服务器发出 WebRTC 的 offer。offer 里已经带上了手机所有能被连到的地址，包括它的 Tailscale 地址，之后不用再来回交换候选地址。</span></p>
+      <p class="step-text" data-step hidden><span class="l-en"><b>The viewer answers.</b> The answer also offers an audio track back to the phone. That's the talk-back channel: hold a button on the viewer page and the phone plays your voice. While you talk, the viewer page mutes the phone's audio so you don't hear yourself.</span><span class="l-zh" lang="zh-CN"><b>观看端回应。</b>answer 里也带了一路发回手机的音频，用来喊话：按住观看页面上的按钮说话，手机就会放出来。说话的时候，观看页面会把手机那边的声音静音，免得听到自己的回声。</span></p>
+      <p class="step-text" data-step hidden><span class="l-en"><b>Video and audio go directly between the two devices.</b> Both are on the tailnet, so WebRTC connects them directly, and no STUN or TURN server is needed. The server only passed the two messages along. From my Mac on campus Wi‑Fi, the round trip to the phone was about 12 ms, and the video reached 360×640 at 1.3 Mbps within a few seconds.</span><span class="l-zh" lang="zh-CN"><b>视频和声音在两台设备之间直接传。</b>两端都在 tailnet 里，WebRTC 能直接连上，不需要 STUN 或 TURN 服务器。服务器只是转了那两条消息。我的 Mac 在校园网上，到手机的往返延迟大约 12 ms，几秒钟内画面就到了 360×640、1.3 Mbps。</span></p>
+      <p class="step-text" data-step hidden><span class="l-en"><b>The viewer leaves.</b> When nobody has been watching for 30 seconds, the phone turns the camera off again.</span><span class="l-zh" lang="zh-CN"><b>看的人离开。</b>没人看满 30 秒，手机就把摄像头关掉。</span></p>
+      <p class="step-text" data-step hidden><span class="l-en"><b>Alerts.</b> When nobody is watching, the phone keeps only the microphone on and listens for the puppy. When it hears whining, it uploads a 6-second clip to the server, and the server sends a Web Push notification to every phone that subscribed. The notification goes through Apple's or Google's push service.</span><span class="l-zh" lang="zh-CN"><b>提醒。</b>没人看的时候，手机只开着麦克风听狗狗的动静。听到哼唧，它把 6 秒录音传给服务器，服务器给所有订阅了提醒的手机发 Web Push 通知，通知经由苹果或谷歌的推送服务送达。</span></p>
+    </div>
+  </div>
+  <figcaption class="fig-cap"><b><span class="l-en">Fig. 2</span><span class="l-zh" lang="zh-CN">图 2</span></b><span class="l-en">How the pet cam connects, step by step. The server is only involved in setting up the call and in sending alerts.</span><span class="l-zh" lang="zh-CN">宠物监控是怎么连起来的，一步一步看。服务器只参与建立连接和发提醒。</span></figcaption>
+</figure>

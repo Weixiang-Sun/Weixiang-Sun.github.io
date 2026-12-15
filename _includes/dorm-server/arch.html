@@ -1,0 +1,147 @@
+<figure class="fig fig--wide" data-arch>
+  <div class="fig-body">
+    <p class="fig-hint"><span class="l-en">Click any box to see what it does.</span><span class="l-zh" lang="zh-CN">点任意一个方框，看它是做什么的。</span></p>
+    <div class="arch">
+      <div class="arch-scroll">
+        <svg viewBox="0 0 760 478" role="group" aria-label="Architecture / 架构">
+          <!-- column labels -->
+          <text class="grp-label" x="4" y="14"><tspan class="l-en">DEVICES</tspan><tspan class="l-zh">设备</tspan></text>
+          <text class="grp-label" x="196" y="14"><tspan class="l-en">NETWORKS</tspan><tspan class="l-zh">网络</tspan></text>
+
+          <!-- wires (drawn first so boxes sit on top) -->
+          <path class="wire" data-n="mac tailnet" d="M144 48 C172 48 168 86 196 86"/>
+          <path class="wire" data-n="iphone tailnet" d="M144 98 L196 98"/>
+          <path class="wire" data-n="family tailnet" d="M144 148 C172 148 168 110 196 110"/>
+          <path class="wire" data-n="tailnet serve mac iphone family" d="M346 98 C378 98 376 87 408 87"/>
+          <path class="wire" data-n="tv hotspot" d="M144 320 C172 320 168 336 196 336"/>
+          <path class="wire" data-n="homepod hotspot" d="M144 370 C172 370 168 352 196 352"/>
+          <path class="wire" data-n="hotspot wifi tv homepod" d="M346 344 C378 344 376 347 408 347"/>
+          <path class="wire" data-n="eduroam wifi" d="M346 441 C384 441 378 358 408 358"/>
+
+          <!-- devices -->
+          <g class="nd" data-id="mac" role="button" tabindex="0" aria-pressed="false">
+            <rect x="4" y="28" width="140" height="40" rx="8"/>
+            <text x="14" y="45"><tspan class="l-en">My Mac</tspan><tspan class="l-zh">我的 Mac</tspan></text>
+            <text class="sub" x="14" y="59"><tspan class="l-en">SSH · browser</tspan><tspan class="l-zh">SSH · 浏览器</tspan></text>
+          </g>
+          <g class="nd" data-id="iphone" role="button" tabindex="0" aria-pressed="false">
+            <rect x="4" y="78" width="140" height="40" rx="8"/>
+            <text x="14" y="95">iPhone</text>
+            <text class="sub" x="14" y="109">Tailscale</text>
+          </g>
+          <g class="nd is-remote" data-id="family" role="button" tabindex="0" aria-pressed="false">
+            <rect x="4" y="128" width="140" height="40" rx="8"/>
+            <text x="14" y="145"><tspan class="l-en">Family/friend</tspan><tspan class="l-zh">家人/朋友的手机</tspan></text>
+            <text class="sub" x="14" y="159"><tspan class="l-en">shared node</tspan><tspan class="l-zh">分享进来的设备</tspan></text>
+          </g>
+          <g class="nd" data-id="tv" role="button" tabindex="0" aria-pressed="false">
+            <rect x="4" y="300" width="140" height="40" rx="8"/>
+            <text x="14" y="317"><tspan class="l-en">TV</tspan><tspan class="l-zh">电视</tspan></text>
+            <text class="sub" x="14" y="331">Fire TV</text>
+          </g>
+          <g class="nd" data-id="homepod" role="button" tabindex="0" aria-pressed="false">
+            <rect x="4" y="350" width="140" height="40" rx="8"/>
+            <text x="14" y="367">HomePod</text>
+            <text class="sub" x="14" y="381">AirPlay</text>
+          </g>
+
+          <!-- networks -->
+          <g class="nd is-net" data-id="tailnet" role="button" tabindex="0" aria-pressed="false">
+            <rect x="196" y="70" width="150" height="56" rx="28"/>
+            <text x="214" y="94"><tspan class="l-en">Tailscale tailnet</tspan><tspan class="l-zh">Tailscale 私有网络</tspan></text>
+            <text class="sub" x="214" y="109">WireGuard · 100.x</text>
+          </g>
+          <g class="nd is-net" data-id="hotspot" role="button" tabindex="0" aria-pressed="false">
+            <rect x="196" y="316" width="150" height="56" rx="28"/>
+            <text x="214" y="340"><tspan class="l-en">Laptop hotspot</tspan><tspan class="l-zh">笔记本热点</tspan></text>
+            <text class="sub" x="214" y="355">192.168.137.0/24</text>
+          </g>
+          <g class="nd is-net" data-id="eduroam" role="button" tabindex="0" aria-pressed="false">
+            <rect x="196" y="416" width="150" height="50" rx="25"/>
+            <text x="214" y="437"><tspan class="l-en">eduroam (campus)</tspan><tspan class="l-zh">eduroam 校园网</tspan></text>
+            <text class="sub" x="214" y="452"><tspan class="l-en">no public IP</tspan><tspan class="l-zh">没有公网 IP</tspan></text>
+          </g>
+
+          <!-- the laptop -->
+          <rect class="box-laptop" x="396" y="24" width="360" height="450" rx="12"/>
+          <text x="408" y="46" font-weight="600"><tspan class="l-en">Laptop · Dell G15 · Windows 10</tspan><tspan class="l-zh">笔记本 · Dell G15 · Windows 10</tspan></text>
+          <text class="sub" x="408" y="61">i7-11800H · RTX 3060 Laptop · 32 GB</text>
+
+          <g class="nd" data-id="serve" role="button" tabindex="0" aria-pressed="false">
+            <rect x="408" y="70" width="336" height="34" rx="8"/>
+            <text x="420" y="91"><tspan class="l-en">tailscale serve · HTTPS entry</tspan><tspan class="l-zh">tailscale serve · HTTPS 入口</tspan></text>
+          </g>
+
+          <text class="grp-label" x="408" y="128"><tspan class="l-en">NATIVE WINDOWS</tspan><tspan class="l-zh">WINDOWS 原生</tspan></text>
+          <g class="nd" data-id="jellyfin" role="button" tabindex="0" aria-pressed="false">
+            <rect x="408" y="136" width="152" height="38" rx="8"/>
+            <text x="418" y="152">Jellyfin</text>
+            <text class="sub" x="418" y="166"><tspan class="l-en">media server</tspan><tspan class="l-zh">影视库</tspan></text>
+          </g>
+          <g class="nd" data-id="apollo" role="button" tabindex="0" aria-pressed="false">
+            <rect x="408" y="180" width="152" height="38" rx="8"/>
+            <text x="418" y="196">Apollo</text>
+            <text class="sub" x="418" y="210"><tspan class="l-en">game streaming</tspan><tspan class="l-zh">游戏串流</tspan></text>
+          </g>
+          <g class="nd" data-id="sshd" role="button" tabindex="0" aria-pressed="false">
+            <rect x="408" y="224" width="152" height="38" rx="8"/>
+            <text x="418" y="240">OpenSSH</text>
+            <text class="sub" x="418" y="254"><tspan class="l-en">remote admin</tspan><tspan class="l-zh">远程管理</tspan></text>
+          </g>
+          <g class="nd" data-id="tasks" role="button" tabindex="0" aria-pressed="false">
+            <rect x="408" y="268" width="152" height="38" rx="8"/>
+            <text x="418" y="284"><tspan class="l-en">Scheduled tasks</tspan><tspan class="l-zh">计划任务</tspan></text>
+            <text class="sub" x="418" y="298"><tspan class="l-en">boot order · self-heal</tspan><tspan class="l-zh">启动顺序 · 自愈</tspan></text>
+          </g>
+
+          <rect class="grp" x="572" y="114" width="172" height="200" rx="10"/>
+          <text class="grp-label" x="582" y="128">DOCKER · WSL2</text>
+          <g class="nd" data-id="homepage" role="button" tabindex="0" aria-pressed="false"><rect x="580" y="136" width="76" height="30" rx="7"/><text x="618" y="155" text-anchor="middle" font-size="11.5">Homepage</text></g>
+          <g class="nd" data-id="seerr" role="button" tabindex="0" aria-pressed="false"><rect x="662" y="136" width="76" height="30" rx="7"/><text x="700" y="155" text-anchor="middle" font-size="11.5">Seerr</text></g>
+          <g class="nd" data-id="qbittorrent" role="button" tabindex="0" aria-pressed="false"><rect x="580" y="172" width="76" height="30" rx="7"/><text x="618" y="191" text-anchor="middle" font-size="11.5">qBittorrent</text></g>
+          <g class="nd" data-id="prowlarr" role="button" tabindex="0" aria-pressed="false"><rect x="662" y="172" width="76" height="30" rx="7"/><text x="700" y="191" text-anchor="middle" font-size="11.5">Prowlarr</text></g>
+          <g class="nd" data-id="radarr" role="button" tabindex="0" aria-pressed="false"><rect x="580" y="208" width="76" height="30" rx="7"/><text x="618" y="227" text-anchor="middle" font-size="11.5">Radarr</text></g>
+          <g class="nd" data-id="sonarr" role="button" tabindex="0" aria-pressed="false"><rect x="662" y="208" width="76" height="30" rx="7"/><text x="700" y="227" text-anchor="middle" font-size="11.5">Sonarr</text></g>
+          <g class="nd" data-id="bazarr" role="button" tabindex="0" aria-pressed="false"><rect x="580" y="244" width="76" height="30" rx="7"/><text x="618" y="263" text-anchor="middle" font-size="11.5">Bazarr</text></g>
+          <g class="nd" data-id="petcam" role="button" tabindex="0" aria-pressed="false"><rect x="662" y="244" width="76" height="30" rx="7"/><text x="700" y="263" text-anchor="middle" font-size="11.5"><tspan class="l-en">petcam</tspan><tspan class="l-zh">宠物监控</tspan></text></g>
+          <g class="nd" data-id="changedetection" role="button" tabindex="0" aria-pressed="false"><rect x="580" y="280" width="158" height="28" rx="7"/><text x="659" y="298" text-anchor="middle" font-size="11.5">changedetection</text></g>
+
+          <g class="nd" data-id="wifi" role="button" tabindex="0" aria-pressed="false">
+            <rect x="408" y="330" width="336" height="38" rx="8"/>
+            <text x="420" y="346"><tspan class="l-en">Intel AX201 Wi‑Fi card</tspan><tspan class="l-zh">Intel AX201 无线网卡</tspan></text>
+            <text class="sub" x="420" y="360"><tspan class="l-en">one card: joins eduroam and runs the hotspot</tspan><tspan class="l-zh">同一张卡：连 eduroam，也开热点</tspan></text>
+          </g>
+
+          <text class="grp-label" x="408" y="392"><tspan class="l-en">STORAGE</tspan><tspan class="l-zh">存储</tspan></text>
+          <g class="nd" data-id="edrive" role="button" tabindex="0" aria-pressed="false">
+            <rect x="408" y="400" width="164" height="60" rx="8"/>
+            <text x="418" y="420"><tspan class="l-en">E: internal NVMe</tspan><tspan class="l-zh">E: 内置 NVMe</tspan></text>
+            <text class="sub" x="418" y="436"><tspan class="l-en">1 TB · apps and config</tspan><tspan class="l-zh">1 TB · 程序和配置</tspan></text>
+          </g>
+          <g class="nd" data-id="t9" role="button" tabindex="0" aria-pressed="false">
+            <rect x="580" y="400" width="164" height="60" rx="8"/>
+            <text x="590" y="420">D: Samsung T9</text>
+            <text class="sub" x="590" y="436"><tspan class="l-en">4 TB exFAT · media</tspan><tspan class="l-zh">4 TB exFAT · 影视</tspan></text>
+          </g>
+        </svg>
+      </div>
+
+      <div class="arch-panel" aria-live="polite">
+        <div class="arch-detail" data-for="intro">
+          <h4><span class="l-en">The whole thing</span><span class="l-zh" lang="zh-CN">整体结构</span></h4>
+          <p class="l-en">Devices on the left, the networks they sit on in the middle, and what runs inside the laptop on the right. Click any box to read about it here; the lines it uses light up. The dashed box is a shared device, not part of my own private network.</p>
+          <p class="l-zh" lang="zh-CN">左边是设备，中间是它们所在的网络，右边是笔记本里跑的东西。点任意一个方框，这里会显示它的作用，和它相连的线会亮起来。虚线框是分享进来的设备，不属于我自己的私有网络。</p>
+        </div>
+        {%- for d in site.data.dorm_arch %}
+        <div class="arch-detail" data-for="{{ d.id }}" hidden>
+          <h4><span class="l-en">{{ d.en_name }}</span><span class="l-zh" lang="zh-CN">{{ d.zh_name }}</span></h4>
+          {%- if d.meta %}<p class="arch-meta">{{ d.meta }}</p>{% endif %}
+          <p class="l-en">{{ d.en }}</p>
+          <p class="l-zh" lang="zh-CN">{{ d.zh }}</p>
+        </div>
+        {%- endfor %}
+      </div>
+    </div>
+  </div>
+  <figcaption class="fig-cap"><b><span class="l-en">Fig. 1</span><span class="l-zh" lang="zh-CN">图 1</span></b><span class="l-en">The dorm server at a glance. Every service listens only on the laptop itself, and the only way in from outside is Tailscale; the TV and HomePod on the hotspot use the local network.</span><span class="l-zh" lang="zh-CN">宿舍服务器的整体结构。所有服务都只在本机监听，从外面进来只有 Tailscale 一条路；热点上的电视和 HomePod 走局域网。</span></figcaption>
+</figure>

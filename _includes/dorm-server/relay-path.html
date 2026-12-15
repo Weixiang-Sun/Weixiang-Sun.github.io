@@ -1,0 +1,58 @@
+<figure class="fig fig--wide" data-toggle>
+  <div class="fig-body">
+    <div class="ctl">
+      <div class="ctl-item">
+        <span class="ctl-label"><span class="l-en">Path</span><span class="l-zh" lang="zh-CN">路径</span></span>
+        <div class="ctl-group">
+          <button type="button" data-state-btn="old"><span class="l-en">Before: tailscale serve</span><span class="l-zh" lang="zh-CN">之前：tailscale serve</span></button>
+          <button type="button" data-state-btn="new"><span class="l-en">After: BBR node</span><span class="l-zh" lang="zh-CN">之后：BBR 节点</span></button>
+        </div>
+      </div>
+    </div>
+    <div class="dia dia-scroll">
+      <svg viewBox="0 0 760 250" role="img" aria-label="Remote playback path / 异地播放的路径">
+        <defs>
+          <marker id="rp-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z"/></marker>
+          <marker id="rp-ah-hot" class="is-hot" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z"/></marker>
+        </defs>
+        <rect class="box" x="8" y="96" width="150" height="58" rx="8"/>
+        <text x="20" y="118"><tspan class="l-en">iPhone in Seattle</tspan><tspan class="l-zh">西雅图的 iPhone</tspan></text>
+        <text class="sub" x="20" y="136"><tspan class="l-en">Safari · Jellyfin web</tspan><tspan class="l-zh">Safari · Jellyfin 网页</tspan></text>
+
+        <rect class="box is-soft" x="300" y="8" width="452" height="234" rx="12"/>
+        <text x="314" y="30" font-weight="600"><tspan class="l-en">Laptop in the dorm</tspan><tspan class="l-zh">宿舍里的笔记本</tspan></text>
+
+        <rect class="box" x="600" y="100" width="140" height="50" rx="8"/>
+        <text x="612" y="121">Jellyfin</text>
+        <text class="sub" x="612" y="138">127.0.0.1:8096</text>
+
+        <g data-when="old">
+          <rect class="box" x="320" y="88" width="220" height="74" rx="8"/>
+          <text x="332" y="110"><tspan class="l-en">Tailscale for Windows</tspan><tspan class="l-zh">Windows 版 Tailscale</tspan></text>
+          <text class="sub" x="332" y="128"><tspan class="l-en">tailscale serve :8920</tspan><tspan class="l-zh">tailscale serve :8920</tspan></text>
+          <text class="sub is-hot" x="332" y="146"><tspan class="l-en">its own TCP stack · CUBIC</tspan><tspan class="l-zh">自带的 TCP 实现 · CUBIC</tspan></text>
+          <path class="ln is-hot" d="M158 125 L320 125" marker-end="url(#rp-ah-hot)"/>
+          <path class="ln" d="M540 125 L600 125" marker-end="url(#rp-ah)"/>
+          <text class="lbl is-hot" x="170" y="116"><tspan class="l-en">≈ 1 Mbps</tspan><tspan class="l-zh">≈ 1 Mbps</tspan></text>
+          <text class="lbl" x="170" y="146"><tspan class="l-en">Tailscale, direct</tspan><tspan class="l-zh">Tailscale 直连</tspan></text>
+        </g>
+        <g data-when="new">
+          <rect class="box is-dash" x="316" y="50" width="270" height="150" rx="10"/>
+          <text class="grp-label" x="328" y="68"><tspan class="l-en">DOCKER · LINUX KERNEL</tspan><tspan class="l-zh">DOCKER · LINUX 内核</tspan></text>
+          <rect class="box" x="328" y="78" width="246" height="52" rx="8"/>
+          <text x="340" y="99"><tspan class="l-en">Tailscale node "jellyfin-remote"</tspan><tspan class="l-zh">Tailscale 节点 “jellyfin-remote”</tspan></text>
+          <text class="sub is-hot" x="340" y="117"><tspan class="l-en">kernel TUN · TCP: BBR</tspan><tspan class="l-zh">内核 TUN · TCP：BBR</tspan></text>
+          <rect class="box" x="328" y="140" width="246" height="48" rx="8"/>
+          <text x="340" y="160">nginx</text>
+          <text class="sub" x="340" y="177"><tspan class="l-en">same network namespace · port 80</tspan><tspan class="l-zh">共用网络命名空间 · 80 端口</tspan></text>
+          <path class="ln is-hot" d="M158 125 C240 125 250 104 328 104" marker-end="url(#rp-ah-hot)"/>
+          <path class="ln" d="M574 164 C590 164 584 132 600 128" marker-end="url(#rp-ah)"/>
+          <text class="lbl is-hot" x="170" y="104"><tspan class="l-en">18–20 Mbps</tspan><tspan class="l-zh">18–20 Mbps</tspan></text>
+          <text class="lbl" x="170" y="146"><tspan class="l-en">Tailscale, direct</tspan><tspan class="l-zh">Tailscale 直连</tspan></text>
+          <text class="sub" x="600" y="170"><tspan class="l-en">host.docker.internal</tspan><tspan class="l-zh">host.docker.internal</tspan></text>
+        </g>
+      </svg>
+    </div>
+  </div>
+  <figcaption class="fig-cap"><b><span class="l-en">Fig. 3</span><span class="l-zh" lang="zh-CN">图 3</span></b><span class="l-en">Before and after. The tunnel and the network path are the same; what changed is the TCP stack that sends the video.</span><span class="l-zh" lang="zh-CN">改之前和改之后。隧道和网络路径都没变，变的是发送视频的那个 TCP 实现。</span></figcaption>
+</figure>

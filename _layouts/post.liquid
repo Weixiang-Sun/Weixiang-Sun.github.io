@@ -2,6 +2,51 @@
 layout: site
 nav: blog
 ---
+{%- if page.bilingual -%}
+{%- assign series = site.data.series[page.series] -%}
+{%- if series %}{% assign idx = page.part | minus: 1 %}{% assign cur = series.parts[idx] %}{% endif -%}
+<article class="view" data-title-zh="{{ page.title_zh | escape }} · 孙伟翔" data-title-en="{{ page.title | escape }} · Weixiang (Sweson) Sun">
+  <div class="wrap">
+    <div class="article">
+      <a class="back u" href="{{ '/blog/' | relative_url }}"><span class="l-en">← Blog</span><span class="l-zh" lang="zh-CN">← 博客</span></a>
+      <div class="article-top">
+        <p class="article-meta">
+          <time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: "%Y-%m-%d" }}</time>
+          {%- if series %}<span>·</span>{% if cur.bonus %}<span class="l-en">{{ series.name_en }} · Bonus</span><span class="l-zh" lang="zh-CN">{{ series.name_zh }} · 补更</span>{% else %}<span class="l-en">{{ series.name_en }} · Part {{ page.part }}</span><span class="l-zh" lang="zh-CN">{{ series.name_zh }} · 第 {{ page.part }} 期</span>{% endif %}{% endif %}
+          {%- if page.minutes_zh %}<span>·</span><span class="l-en">{{ page.minutes_en }} min read</span><span class="l-zh" lang="zh-CN">约 {{ page.minutes_zh }} 分钟</span>{% endif %}
+        </p>
+        {% include site/lang-switch.html %}
+      </div>
+      <h1 class="article-title"><span class="l-en">{{ page.title }}</span><span class="l-zh" lang="zh-CN">{{ page.title_zh }}</span></h1>
+      <p class="article-dek"><span class="l-en">{{ page.description }}</span><span class="l-zh" lang="zh-CN">{{ page.description_zh }}</span></p>
+      <div class="prose article-body is-bilingual">
+        {{ content }}
+      </div>
+      {%- if series %}
+      <nav class="series-toc" aria-label="Series">
+        <p class="series-toc-h"><span class="l-en">{{ series.name_en }} · all posts</span><span class="l-zh" lang="zh-CN">{{ series.name_zh }} · 全部文章</span></p>
+        <ol>
+          {%- for part in series.parts %}
+          {%- assign n = forloop.index %}
+          {%- assign hit = site.posts | where: "series", page.series | where: "part", n | first %}
+          <li{% if n == page.part %} aria-current="page"{% endif %}>
+            <span class="series-n">{% if part.bonus %}+{% else %}{{ n | prepend: "0" | slice: -2, 2 }}{% endif %}</span>
+            {%- if hit and n != page.part %}
+            <a class="u" href="{{ hit.url | relative_url }}"><span class="l-en">{{ part.en }}</span><span class="l-zh" lang="zh-CN">{{ part.zh }}</span></a>
+            {%- else %}
+            <span><span class="l-en">{{ part.en }}</span><span class="l-zh" lang="zh-CN">{{ part.zh }}</span></span>
+            {%- endif %}
+            {%- if n == page.part %}<span class="series-tag"><span class="l-en">You're here</span><span class="l-zh" lang="zh-CN">本期</span></span>
+            {%- elsif hit == nil %}<span class="series-tag is-soon"><span class="l-en">Coming soon</span><span class="l-zh" lang="zh-CN">即将更新</span></span>{% endif %}
+          </li>
+          {%- endfor %}
+        </ol>
+      </nav>
+      {%- endif %}
+    </div>
+  </div>
+</article>
+{%- else -%}
 {%- assign words = content | number_of_words -%}
 {%- assign minutes = words | divided_by: 200 | at_least: 1 -%}
 <article class="view">
@@ -19,3 +64,4 @@ nav: blog
     </div>
   </div>
 </article>
+{%- endif %}

@@ -5,25 +5,37 @@ permalink: /blog/
 nav: blog
 description: Notes by Weixiang Sun on research and other things.
 ---
+{%- assign any_bilingual = site.posts | where: "bilingual", true | size -%}
 <div class="view">
   <div class="wrap">
     <header class="page-head">
       <h1 class="page-title">Blog</h1>
       <p class="page-sub">Notes on research and other things I'm thinking about.</p>
+      {%- if any_bilingual > 0 %}
+      {% include site/lang-switch.html %}
+      {%- endif %}
     </header>
     {%- if site.posts.size > 0 %}
     <ol class="post-list">
       {%- for post in site.posts %}
-      {%- assign words = post.content | number_of_words %}
-      {%- assign minutes = words | divided_by: 200 | at_least: 1 %}
       <li class="post-item">
         <time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: "%b %-d, %Y" }}</time>
         <div>
+          {%- if post.bilingual %}
+          {%- assign series = site.data.series[post.series] %}
+          {%- if series %}{% assign idx = post.part | minus: 1 %}{% assign cur = series.parts[idx] %}<p class="post-kicker">{% if cur.bonus %}<span class="l-en">{{ series.name_en }} · Bonus</span><span class="l-zh" lang="zh-CN">{{ series.name_zh }} · 补更</span>{% else %}<span class="l-en">{{ series.name_en }} · Part {{ post.part }}</span><span class="l-zh" lang="zh-CN">{{ series.name_zh }} · 第 {{ post.part }} 期</span>{% endif %}</p>{% endif %}
+          <h2 class="post-title"><a href="{{ post.url | relative_url }}"><span class="l-en">{{ post.title }}</span><span class="l-zh" lang="zh-CN">{{ post.title_zh }}</span></a></h2>
+          <p class="post-dek"><span class="l-en">{{ post.description }}</span><span class="l-zh" lang="zh-CN">{{ post.description_zh }}</span></p>
+          <p class="post-meta"><span class="l-en">{{ post.minutes_en }} min read · English / 中文</span><span class="l-zh" lang="zh-CN">约 {{ post.minutes_zh }} 分钟 · 中文 / English</span></p>
+          {%- else %}
+          {%- assign words = post.content | number_of_words %}
+          {%- assign minutes = words | divided_by: 200 | at_least: 1 %}
           <h2 class="post-title"><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h2>
           {%- if post.description %}
           <p class="post-dek">{{ post.description }}</p>
           {%- endif %}
           <p class="post-meta"><span>{{ minutes }} min read</span></p>
+          {%- endif %}
         </div>
       </li>
       {%- endfor %}

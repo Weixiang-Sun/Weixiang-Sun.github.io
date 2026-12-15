@@ -1,0 +1,30 @@
+<figure class="fig fig--wide">
+  <div class="fig-body">
+    <div class="dia dia-scroll">
+      <svg viewBox="0 0 760 214" role="img" aria-label="One service runs two networks / 一个服务管两个网络">
+        <rect class="box is-soft" x="250" y="10" width="260" height="58" rx="10"/>
+        <text x="380" y="34" text-anchor="middle" font-weight="600"><tspan class="l-en">SharedAccess service (ICS)</tspan><tspan class="l-zh">SharedAccess 服务（ICS）</tspan></text>
+        <text class="sub" x="380" y="52" text-anchor="middle">svchost · ipnathlp.dll</text>
+        <path class="ln" d="M330 68 C330 100 170 96 170 120"/>
+        <path class="ln" d="M430 68 C430 100 590 96 590 120"/>
+        <rect class="box" x="40" y="120" width="260" height="54" rx="8"/>
+        <text x="56" y="142"><tspan class="l-en">Mobile hotspot</tspan><tspan class="l-zh">移动热点</tspan></text>
+        <text class="sub" x="56" y="160"><tspan class="l-en">192.168.137.0/24 · on the AX201</tspan><tspan class="l-zh">192.168.137.0/24 · 在 AX201 上</tspan></text>
+        <rect class="box" x="460" y="120" width="260" height="54" rx="8"/>
+        <text x="476" y="142"><tspan class="l-en">WSL2's NAT network</tspan><tspan class="l-zh">WSL2 的 NAT 网络</tspan></text>
+        <text class="sub" x="476" y="160"><tspan class="l-en">HNS network of type "ICS" · Docker</tspan><tspan class="l-zh">类型为 “ICS” 的 HNS 网络 · Docker</tspan></text>
+        <text class="lbl" x="40" y="200"><tspan class="l-en">TV, HomePod, phones</tspan><tspan class="l-zh">电视、HomePod、手机</tspan></text>
+        <text class="lbl" x="460" y="200"><tspan class="l-en">all containers</tspan><tspan class="l-zh">所有容器</tspan></text>
+      </svg>
+    </div>
+    <ol class="boot-notes">
+      <li><time>1</time><span class="l-en">Stop Docker Desktop (<code>docker desktop stop</code>) and end any processes it leaves behind.</span><span class="l-zh" lang="zh-CN">停掉 Docker Desktop（<code>docker desktop stop</code>），结束它留下的进程。</span></li>
+      <li><time>2</time><span class="l-en"><code>wsl --shutdown</code>. This stops the VM but leaves WSL's network in place.</span><span class="l-zh" lang="zh-CN"><code>wsl --shutdown</code>。虚拟机停了，但 WSL 的网络还在。</span></li>
+      <li><time>3</time><span class="l-en">Delete WSL's network: <code>hnsdiag delete networks &lt;id&gt;</code>.</span><span class="l-zh" lang="zh-CN">删掉 WSL 的网络：<code>hnsdiag delete networks &lt;id&gt;</code>。</span></li>
+      <li><time>4</time><span class="l-en">Restart the SharedAccess service. Before step 3 it refuses to stop.</span><span class="l-zh" lang="zh-CN">重启 SharedAccess 服务。不做第 3 步的话，它停不下来。</span></li>
+      <li><time>5</time><span class="l-en">Turn the hotspot on.</span><span class="l-zh" lang="zh-CN">打开热点。</span></li>
+      <li><time>6</time><span class="l-en">Start Docker again with the same scheduled task used at boot. WSL creates its network after the hotspot, which is the order of a good boot.</span><span class="l-zh" lang="zh-CN">用开机时那个计划任务重新启动 Docker。WSL 在热点之后重建网络，和正常开机的顺序一样。</span></li>
+    </ol>
+  </div>
+  <figcaption class="fig-cap"><b><span class="l-en">Fig. 2</span><span class="l-zh" lang="zh-CN">图 2</span></b><span class="l-en">One Windows service runs both the hotspot and WSL's network. Below it, the recovery script's steps. I tested it twice, once by hand and once fully automatic. The automatic run took 121 seconds, with no ICS crash, and every container came back.</span><span class="l-zh" lang="zh-CN">同一个 Windows 服务管着热点和 WSL 的网络。下面是恢复脚本的步骤。测了两次，一次手动、一次全自动。自动的那次用了 121 秒，ICS 没崩，容器全部恢复。</span></figcaption>
+</figure>
