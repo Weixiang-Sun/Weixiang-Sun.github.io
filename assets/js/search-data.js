@@ -37,7 +37,62 @@ ninja.data = [{
           handler: () => {
             window.location.href = "/publications/";
           },
-        },{id: "news-excited-to-start-my-ph-d-at-university-of-notre-dame",
+        },{id: "post-why-remote-playback-stuttered",
+        
+          title: "Why remote playback stuttered",
+        
+        description: "A family member/friend in Seattle could barely stream from my dorm. Packet loss on the campus uplink plus distance was the cause, and a separate Tailscale node using BBR fixed it.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/dorm-server-5/";
+          
+        },
+      },{id: "post-keeping-it-running",
+        
+          title: "Keeping it running",
+        
+        description: "What broke in the first three weeks, how I found the causes from event logs over SSH, and the hotspot problem that took longest to fix.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/dorm-server-4/";
+          
+        },
+      },{id: "post-game-streaming-and-a-pet-cam",
+        
+          title: "Game streaming and a pet cam",
+        
+        description: "Playing the laptop&#39;s games on the TV with Apollo and Moonlight, and a pet cam made from an old Android phone, WebRTC and a small Python server.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/dorm-server-3/";
+          
+        },
+      },{id: "post-a-home-theater",
+        
+          title: "A home theater",
+        
+        description: "Jellyfin on the laptop, two ways of getting films into it, an external SSD that wrote at 2 MB/s, and why some subtitle formats made 4K films stutter.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/dorm-server-2/";
+          
+        },
+      },{id: "post-turning-an-idle-gaming-laptop-into-a-server",
+        
+          title: "Turning an idle gaming laptop into a server",
+        
+        description: "An idle Dell G15 on a campus network with no public IP, and the rules I set before installing anything.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/dorm-server-1/";
+          
+        },
+      },{id: "news-excited-to-start-my-ph-d-at-university-of-notre-dame",
           title: 'Excited to start my Ph.D. at University of Notre Dame.',
           description: "",
           section: "News",},{id: "news-we-release-llms4all-a-review-on-large-language-models-for-research-and-applications-in-academic-disciplines",
