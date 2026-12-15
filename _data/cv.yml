@@ -48,7 +48,7 @@
   type: map
   contents:
     - name: Reviewer
-      value: NeurIPS 2025, COLM 2026, ICLR 2027
+      value: NeurIPS 2025, ACL ARR 2026, COLM 2026, ICLR 2027
     - name: Mentorship
       value: Mentored 5 students from NUS, CUHK, Fudan, and Lanzhou University (2024 - 2025)
     - name: Membership

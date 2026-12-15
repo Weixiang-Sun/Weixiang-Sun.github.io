@@ -1,0 +1,28 @@
+# Awards and service shown on the home page. Newest first.
+#
+# awards:  year, name, org; optional note (e.g. "top 2%") and url
+# service: label, plus either venues (a list) or text
+
+awards:
+  - year: 2026
+    name: Graduate School Professional Development Award (GSPDA)
+    org: University of Notre Dame
+    url: https://graduateschool.nd.edu/graduate-training/research-communication/gspda/
+  - year: 2023
+    name: Tuoxin Innovation Scholarship
+    note: top 2%
+    org: Northeastern University
+  - year: 2023
+    name: Second-Class Scholarship
+    note: top 10%
+    org: Northeastern University
+  - year: 2022
+    name: Third-Class Scholarship
+    note: top 15%
+    org: Northeastern University
+
+service:
+  - label: Reviewer
+    venues: [ICLR 2027, COLM 2026, ACL ARR 2026, NeurIPS 2025]
+  - label: Mentoring
+    text: Mentored 5 students from NUS, CUHK, Fudan, and Lanzhou University (2024–2025)

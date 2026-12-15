@@ -49,6 +49,28 @@ pubs: true
       </div>
     </section>
 
+    <section class="row" aria-labelledby="hon-h">
+      <h2 class="row-label" id="hon-h">Awards &amp; service</h2>
+      <div class="facts">
+        <div>
+          <h3 class="facts-h">Awards</h3>
+          <ul class="facts-list">
+            {%- for a in site.data.honors.awards %}
+            <li><span class="facts-k">{{ a.year }}</span><span class="facts-v prose">{% if a.url %}<a href="{{ a.url }}" target="_blank" rel="noopener">{{ a.name }}</a>{% else %}{{ a.name }}{% endif %}{% if a.note %} ({{ a.note }}){% endif %}<span class="facts-org">, {{ a.org }}</span></span></li>
+            {%- endfor %}
+          </ul>
+        </div>
+        <div>
+          <h3 class="facts-h">Service</h3>
+          <ul class="facts-list">
+            {%- for s in site.data.honors.service %}
+            <li><span class="facts-k">{{ s.label }}</span><span class="facts-v">{% if s.venues %}{{ s.venues | join: " · " }}{% else %}{{ s.text }}{% endif %}</span></li>
+            {%- endfor %}
+          </ul>
+        </div>
+      </div>
+    </section>
+
     <section class="row" aria-labelledby="out-h">
       <h2 class="row-label" id="out-h">Outside research</h2>
       <div class="outside-row">
