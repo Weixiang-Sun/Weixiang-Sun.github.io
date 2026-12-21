@@ -249,7 +249,8 @@
     const countFor = path => {
       if (!counts.has(path)) {
         counts.set(path, fetch(`https://${gcCode}.goatcounter.com/counter/${encodeURIComponent(path)}.json`)
-          .then(r => (r.ok ? r.json() : null)).then(d => (d && d.count) || null).catch(() => null));
+          /* 404 means GoatCounter has no visits for this path yet, so show 0; hide only when the request fails (e.g. blocked). */
+          .then(r => (r.ok ? r.json() : r.status === 404 ? { count: "0" } : null)).then(d => (d && d.count) || null).catch(() => null));
       }
       return counts.get(path);
     };
