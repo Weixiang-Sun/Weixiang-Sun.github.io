@@ -23,6 +23,6 @@ awards:
 
 service:
   - label: Reviewer
-    venues: [ICLR 2027, COLM 2026, ACL ARR 2026, NeurIPS 2025]
+    venues: [ICLR 2027, CVPR 2027, ACL ARR 2026–2027, COLM 2026]
   - label: Mentoring
     text: Mentored 5 students from NUS, CUHK, Fudan, and Lanzhou University (2024–2025)
